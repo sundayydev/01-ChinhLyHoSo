@@ -1,0 +1,220 @@
+# Guide Playlist — Danh sách đề xuất cập nhật `guide.md`
+
+> **Mục đích:** Lưu lại mọi quy luật mới, ngoại lệ thực tế, hoặc đề xuất cải tiến phát hiện trong quá trình chạy PDF → Excel để người dùng đọc, cân nhắc và duyệt trước khi đưa vào [guide.md](guide.md).
+> **Nguyên tắc:**
+> - **Không tự ý sửa `guide.md`** khi đang chạy hồ sơ (trừ khi người dùng yêu cầu trực tiếp).
+> - Chỉ ghi các mẫu lặp lại, ngoại lệ chưa có trong `guide.md`, hoặc điểm dễ gây sai sót mang tính hệ thống; không ghi lỗi chính tả đơn lẻ.
+> - **Trạng thái mỗi mục:** `[ ] Chờ duyệt` · `[x] Đã thêm vào guide.md` · `[-] Bỏ qua`
+
+---
+
+## Mẫu ghi chi tiết từng mục
+
+```markdown
+### [ ] GP-XXX | <Tiêu đề ngắn gọn>
+- **Nguồn phát hiện:** `<Xã/Phường>` — `<tên_file.pdf>` (trang `...`)
+- **Tình huống thực tế:** Mô tả chính xác văn bản/ảnh gốc gặp phải.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Nếu không chuẩn hóa thì dễ sai/thiếu gì khi chạy hàng loạt.
+- **Đề xuất nội dung thêm vào `guide.md` (Mục ...):**
+  > Đoạn quy tắc đề xuất + ví dụ `Trước → Sau` cụ thể.
+```
+
+---
+
+## 1. Số, ký hiệu văn bản (Cột `B`)
+
+### [ ] GP-001 | Hậu tố chữ cái viết tay kiểu số mũ (`125A`, `222A/B/C/D`) & số sửa đè (`206` đè `205`)
+- **Nguồn phát hiện:** `Xã An Hòa` — `7-33.pdf` (tr.27, 86, 89), `9-41.pdf` (tr.4, 10, 28, 48, 63, 66–69, 74, 78, 79, 84, 85)
+- **Tình huống thực tế:** Văn bản có số hiệu đóng dấu/in máy rồi viết tay thêm chữ cái nhỏ phía trên bên phải (`125^A`, `184^A`, `186^A`, `222^A..D`, `228^A`, `232^A/B`), hoặc viết tay sửa đè chữ số cuối (`206` đè lên `205` ở `9-41.pdf` tr.48).
+- **Vấn đề / Rủi ro nếu chưa có rule:** OCR gần như luôn bỏ sót chữ cái viết tay nhỏ phía trên, dẫn đến nhận nhầm thành trùng số với văn bản gốc (`125`, `184`, `186`, `222`, `228`, `232`) hoặc đọc sai số bị sửa đè.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 1):**
+  > Khi số hiệu có chữ cái viết tay nhỏ/số mũ ở phía trên bên phải (ví dụ `222^A/QĐ-UBND`, `184^A/BC-UBND`), bắt buộc soi ảnh zoom giữ nguyên thành chuỗi liền không dấu mũ (`222A/QĐ-UBND`, `184A/BC-UBND`), không bỏ qua và không đánh dấu nhầm là trùng số. Nếu số có vết sửa đè rõ ràng (ví dụ `206` viết đè lên `205`), lấy số sau khi sửa và ghi nhận vào `Ghi chú` (`Số 206 có vết sửa đè trên 205`).
+
+---
+
+## 2. Ngày tháng văn bản (Cột `C`)
+
+### [ ] GP-014 | Ngày văn bản khuyết chữ số cuối năm ở mép scan (`năm 202`) hoặc khuyết tháng giữa ngày và năm
+- **Nguồn phát hiện:** `Xã An Viễn` — `55-211.pdf` (`03/TTr-UBND`, `56/TTr-UBND`), `55-212.pdf` (`225/TTr-UBND` tr.96)
+- **Tình huống thực tế:** Phần ngày ký góc phải tiêu đề ghi `ngày 04 tháng 01 năm 202` / `ngày 13 tháng 5 năm 202` (bị cắt mép phải mất chữ số cuối năm), hoặc `ngày 10 tháng [trống] năm 2022` (khuyết tháng nhưng còn ngày và năm).
+- **Vấn đề / Rủi ro nếu chưa có rule:** Dễ tự suy đoán năm từ văn bản liền kề/thân văn bản (trái quy tắc không suy đoán ngày) hoặc ghi sai định dạng khi chỉ thiếu tháng.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 2):**
+  > Khi dòng ngày tháng văn bản bị cắt mép mất chữ số cuối của năm (VD `năm 202`), tuyệt đối không tự suy đoán chữ số bị mất; để trống cột `Ngày tháng văn bản` (`None`) và ghi rõ hiện trạng vào `Ghi chú`. Khi khuyết tháng nhưng còn rõ năm (VD `ngày 10 tháng [trống] năm 2022`), ghi `yyyy` (`2022`) ở cột `C` và ghi chú rõ bị khuyết tháng.
+
+---
+
+## 3. Tên loại và trích yếu nội dung văn bản (Cột `D`)
+
+### [ ] GP-002 | Công văn trả lời/thực hiện công văn cấp trên không nêu tên công dân/thửa đất ở tiêu đề
+- **Nguồn phát hiện:** `Xã An Hòa` — `3-14.pdf` (nhiều trang, vd tr.114–117, 121–123, 126, 128, 130, 136–139, 141–144, 146, 148, 155, 159, 171–173, 181, 188, 191, 193)
+- **Tình huống thực tế:** Phần trích yếu gốc dưới số hiệu chỉ ghi *"Về việc trả lời Công văn số 1655/VPĐK-ĐKNĐ ngày 27/7/2007 của Văn phòng Đăng ký QSD đất TP Biên Hòa"*, nhưng đoạn 1 nội dung lại nêu cụ thể hồ sơ đất của từng công dân/thửa đất (*ông Đặng Hiếu Dũng*, *bà Trần Thị Lan*, *thửa đất số 115 tờ bản đồ số 27*...).
+- **Vấn đề / Rủi ro nếu chưa có rule:** Nếu chỉ chép đúng dòng trích yếu gốc thì nhiều dòng liên tiếp giống hệt nhau về cấu trúc, người tra cứu không biết công văn giải quyết cho ai/thửa nào.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 3, Nhóm B):**
+  > Với Công văn trả lời/thực hiện văn bản của cơ quan chuyên môn (như VPĐKĐĐ, Trung tâm PTQĐ) mà tiêu đề chỉ ghi số công văn đến, cần đọc đoạn mở đầu để bổ sung tên công dân hoặc số thửa/tờ bản đồ liên quan trong ngoặc ở cuối trích yếu.
+  > - *Ví dụ:* `Số: 113/UBND` + *"Về việc trả lời Công văn số 1655/VPĐK-ĐKNĐ ngày 27/7/2007 của Văn phòng Đăng ký QSD đất TP Biên Hòa"* (đoạn 1 nêu hồ sơ của ông/bà Đặng Hiếu Dũng) → **`Công văn về việc trả lời Công văn số 1655/VPĐK-ĐKNĐ ngày 27/7/2007 của Văn phòng Đăng ký QSD đất TP Biên Hòa (ông Đặng Hiếu Dũng)`**.
+
+### [ ] GP-003 | Quyết định có nhiều hơn 4 đối tượng được khen thưởng/công nhận kèm số lượng tổng hợp & văn bản phê duyệt BCKTKT có tổ chức lập dự án
+- **Nguồn phát hiện:** `Xã An Hòa` — `9-41.pdf` (tr.49, 56, 60, 72, 78, 87)
+- **Tình huống thực tế:**
+  1. Quyết định khen thưởng/công nhận tập thể, cá nhân, hộ gia đình ghi *"có danh sách kèm theo"* và `Điều 1` nêu rõ số lượng (`04 tập thể và 06 cá nhân`, `06 cá nhân`, `4.211 hộ gia đình trên địa bàn 04 ấp`, `38 cá nhân đạt "Lao động tiên tiến", 49 cá nhân và 33 tập thể nhận giấy khen`).
+  2. Quyết định phê duyệt Báo cáo KTKT (`228A/QĐ-UBND`, tr.78) không phải quyết định trúng thầu nhưng `Điều 1` ghi rõ *Tổ chức lập dự án: Công ty TNHH Xây dựng Hùng Thiên Long*.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Dễ nhầm lẫn giữa việc đưa cụm tóm tắt số lượng hay bỏ qua hoàn toàn khi `> 4` người, và dễ dùng nhầm từ nối `đối với` cho đơn vị lập BCKTKT thay vì `do ... lập`.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 3, Nhóm B):**
+  > - Khi Quyết định khen thưởng/công nhận có danh sách `> 4` đối tượng nhưng `Điều 1` nêu rõ tổng số lượng, ưu tiên mở ngoặc tóm tắt quy mô ở cuối trích yếu (ví dụ: `(04 tập thể và 06 cá nhân)`, `(4.211 hộ gia đình trên địa bàn 04 ấp)`).
+  > - Phân biệt từ nối với công ty/tổ chức: chỉ dùng **`đối với <Tên công ty/nhà thầu>`** khi công ty đó là đối tượng được chọn/trao gói thầu/xử phạt; nếu là đơn vị lập hồ sơ thiết kế/BCKTKT trong quyết định phê duyệt hồ sơ kỹ thuật, ghi rõ vai trò `(do <Tên công ty> lập)` (hoặc không gán `đối với`).
+
+### [x] GP-008 | Ghi rõ ai nhận ai làm con / làm cha, mẹ trong Quyết định `Nhận cha, mẹ, con`
+- **Nguồn phát hiện:** `Phường Long Bình Tân` — `10-45.pdf` (tr.71 `70/QĐ-UBND`, tr.124 `120/QĐ-UBND` và các QĐ nhận cha, mẹ, con)
+- **Tình huống thực tế:** Mẫu cũ chỉ ghi `Về việc đăng ký nhận cha, mẹ, con cho <Họ và tên con>` khiến không biết ai nhận ai (nhất là khi có trường hợp con thành niên nhận cha/mẹ như `120/QĐ-UBND`: `bà Nguyễn Thị Loan` nhận `ông Nguyễn Văn Tính` làm cha).
+- **Vấn đề / Rủi ro nếu chưa có rule:** Trích yếu thiếu nghĩa, dễ nhầm vai trò người nhận và người được nhận.
+- **Đã cập nhật vào `guide.md` (Phần 1 – Mục 3, Nhóm A):**
+  > Ghi rõ đầy đủ `Về việc đăng ký nhận cha, mẹ, con cho <Người nhận> nhận <Người được nhận> làm con/cha/mẹ`.
+
+### [x] GP-009 | Ghi rõ ai giám hộ cho ai trong Quyết định `Công nhận việc giám hộ`
+- **Nguồn phát hiện:** `Phường Long Bình Tân` — `10-45.pdf` (tr.28–42, `28/QĐ-UBND`..`42/QĐ-UBND`)
+- **Tình huống thực tế:** Mẫu cũ chỉ ghi `Về việc đăng ký giám hộ cho <Họ và tên người được giám hộ>`, bỏ sót tên người/cặp vợ chồng giám hộ ở bảng `ÔNG`/`BÀ` trong `Điều 1` (ví dụ `30/QĐ-UBND`: `ông Trần Quốc Bảo` và `bà Võ Thị Nga` giám hộ cho `Trần Quốc Oai`; `39/QĐ-UBND`: `bà Hoàng Thị Mong` giám hộ cho `Lê Hoàng`).
+- **Vấn đề / Rủi ro nếu chưa có rule:** Khi nhiều quyết định giám hộ có cùng người giám hộ hoặc chỉ ghi 1 tên thì trích yếu thiếu ý nghĩa, không tra cứu được ai giám hộ cho ai.
+- **Đã cập nhật vào `guide.md` (Phần 1 – Mục 3, Nhóm A):**
+  > Ghi rõ đầy đủ `Về việc đăng ký giám hộ cho <Người giám hộ> giám hộ cho <Người được giám hộ>`.
+
+### [ ] GP-010 | Ghi rõ ai nhận ai làm con nuôi trong Quyết định `Công nhận việc nuôi con nuôi`
+- **Nguồn phát hiện:** `Phường Long Bình Tân` — `10-46.pdf` (tr.83–84, `231/QĐ-UBND`, `232/QĐ-UBND`)
+- **Tình huống thực tế:** Quyết định `Công nhận việc nuôi con nuôi` (`Mẫu STP/HT-2006-CN.2`) ghi 2 bên ở phần `Xét việc thỏa thuận cho và nhận con nuôi của ...` và chỉ định rõ người cha/mẹ nuôi ở bảng `ÔNG`/`BÀ` cùng tên con nuôi ở mục `Là cha/mẹ nuôi của người có tên dưới đây:`.
+- **Vấn đề / Rủi ro nếu chưa có rule:** `guide.md` chưa có mẫu câu riêng cho `Nuôi con nuôi`; nếu chỉ ghi 1 tên sẽ thiếu ý nghĩa tương tự `Nhận cha, mẹ, con` và `Giám hộ`.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 3, Nhóm A):**
+  > Bổ sung mục **Nuôi con nuôi:** `Về việc đăng ký nuôi con nuôi cho <ông/bà Họ và tên cha/mẹ nuôi> nhận <Họ và tên con nuôi> làm con nuôi` *(ví dụ: `Về việc đăng ký nuôi con nuôi cho ông Trần Đình Khắc nhận Nguyễn Hoàng Công Đức làm con nuôi`)*.
+
+### [ ] GP-021 | `GIẤY KHAI SINH (BẢN SAO)` (`Mẫu TP/HT-1999-A.2.a` / số phụ `.../GKS-BS` góc dưới trái)
+- **Nguồn phát hiện:** `Phường Trung Dũng` — `13-75.pdf`, `13-76.pdf`, `47-186.pdf` (tr.16–18, 22–26), `47-187.pdf` (tr.1, 15, 25), `47-188.pdf` (tr.19)
+- **Tình huống thực tế:** Các tờ `GIẤY KHAI SINH (BẢN SAO)` (`Sao từ Sổ Đăng ký khai sinh`) mang đồng thời số sổ chính ở góc trên phải (`Số: .../2020`) và số ký hiệu bản sao ở góc dưới trái (`Số: .../2020/GKS-BS`).
+- **Vấn đề / Rủi ro nếu chưa có rule:** Dễ thêm tiền tố `Bản sao:` vào cột `Trích yếu`, hoặc lấy nhầm số `.../GKS-BS` ở cuối trang làm đứt mạch liên tục của cột `Số, ký hiệu văn bản` (`B`).
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 1, Mục 3 Nhóm A & Mục 6):**
+  > Với `GIẤY KHAI SINH (BẢN SAO)`, lấy `Số, ký hiệu văn bản` theo **số đăng ký chính ở góc trên bên phải** để giữ mạch liên tục của sổ hộ tịch; `Trích yếu` giữ đúng chuẩn `Về việc đăng ký [lại] khai sinh cho <Họ và tên>` (không thêm tiền tố `Bản sao:`), và ghi `Bản sao` vào cột `Ghi chú` (`G`).
+
+### [ ] GP-015 | Tiêu đề chính thức kèm dòng `Kính gửi:` phía dưới & lỗi đánh máy lặp từ/thiếu ngoặc trên bản in gốc
+- **Nguồn phát hiện:** `Xã An Viễn` — `54-210.pdf` (`23/KH-UBND` tr.15, `45/KH-UBND` tr.16)
+- **Tình huống thực tế:** Văn bản hành chính (`Kế hoạch`) có cả tiêu đề trích yếu đầy đủ lẫn dòng `Kính gửi: <Đơn vị>` phía dưới, đồng thời bản in gốc có lỗi đánh máy cơ học rõ ràng (`về về Chương trình "..."` lặp từ `về`, thiếu dấu đóng ngoặc kép `"`).
+- **Vấn đề / Rủi ro nếu chưa có rule:** Không thống nhất việc có nối `(Gửi <Đơn vị>)` khi đã có trích yếu chính hay không, và giữ nguyên lỗi đánh máy lặp từ hay chuẩn hóa sạch chính tả.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 3, Nhóm B):**
+  > Khi văn bản hành chính có tiêu đề đầy đủ kèm dòng `Kính gửi: <Đơn vị>` ở dưới, bổ sung `(Gửi <Đơn vị>)` ở cuối trích yếu nếu cần thể hiện rõ nơi nhận; đồng thời được phép sửa lỗi đánh máy cơ học hiển nhiên trên bản in gốc (như lặp từ `về về`, thiếu dấu đóng ngoặc kép) để câu trích yếu sạch, đúng chính tả.
+
+---
+
+## 4. Tác giả văn bản (Cột `E`)
+
+### [ ] GP-013 | Ký hiệu `-BCĐ` nhưng góc trên bên trái ghi `ỦY BAN NHÂN DÂN ...`
+- **Nguồn phát hiện:** `Xã An Viễn` — `54-210.pdf` (tr.10, `16/KH-BCĐ`)
+- **Tình huống thực tế:** Số hiệu văn bản mang hậu tố `-BCĐ` (`16/KH-BCĐ`), nhưng tiêu đề cơ quan góc trên bên trái ghi `ỦY BAN NHÂN DÂN XÃ AN VIỄN` (không phải dòng `BAN CHỈ ĐẠO...`) và nội dung ghi `UBND xã An Viễn lập Kế hoạch...`.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Dễ máy móc suy từ hậu tố `-BCĐ` sang tác giả `Ban Chỉ đạo...` dù cơ quan ban hành trên đầu trang và con dấu là `UBND xã`.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 4):**
+  > Phân biệt với trường hợp góc trái ghi rõ `BAN CHỈ ĐẠO...` / `HỘI ĐỒNG...`: nếu số hiệu có hậu tố `-BCĐ` nhưng góc trên bên trái và phần ký/thân văn bản thể hiện trực tiếp `ỦY BAN NHÂN DÂN xã ...`, vẫn giữ `Tác giả văn bản` là `UBND xã ...`.
+
+### [ ] GP-004 | Phân biệt cơ quan ban hành là Ban Chỉ đạo / Hội đồng / Công an xã trực thuộc UBND xã
+- **Nguồn phát hiện:** `Xã An Hòa` — `7-33.pdf` (tr.22, 69, 81, 91, 97), `9-41.pdf` (tr.3, 19, 24, 46)
+- **Tình huống thực tế:** Trong cùng một tập hồ sơ UBND xã có xen lẫn văn bản mà góc trên bên trái ghi đơn vị cấp dưới/kiêm nhiệm (`UBND XÃ AN HÒA / BCĐ- CMC PCGD`, `UBND XÃ AN HÒA / BCĐ BẦU CỬ TRƯỞNG ẤP`, `UBND XÃ AN HÒA / HỘI ĐỒNG TĐKT`, `UBND XÃ AN HÒA / HỘI ĐỒNG NVQS`, `UBND XÃ AN HÒA / BAN CHỈ ĐẠO HÈ`, `CÔNG AN TP BIÊN HÒA / CÔNG AN XÃ AN HOÀ`) kèm mã số tương ứng (`.../BC-BCĐ`, `.../BC-HĐTĐKT`, `.../QĐ-HĐ`, `.../QĐ-BCĐ`, `.../BC-CAX`).
+- **Vấn đề / Rủi ro nếu chưa có rule:** Nếu gán hàng loạt `UBND xã <Tên xã>` cho cả file PDF thì sẽ sai `Tác giả văn bản` với các văn bản của Hội đồng, Ban chỉ đạo hoặc Công an xã.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 4):**
+  > Không điền cứng một tên `Tác giả văn bản` cho toàn bộ file PDF nếu trong tập có văn bản mang tên Ban Chỉ đạo, Hội đồng hoặc Công an xã ở góc trái (kèm ký hiệu `/BC-BCĐ`, `/QĐ-HĐ`, `/BC-HĐTĐKT`, `/BC-CAX`...); phải đối chiếu góc trái từng văn bản để ghi đúng cơ quan ban hành thực tế (ví dụ: `Hội đồng NVQS xã An Hòa`, `Ban Chỉ đạo hè xã An Hòa`, `Hội đồng Thi đua - Khen thưởng xã An Hòa`, `Công an xã An Hòa`).
+
+### [ ] GP-023 | Tập hồ sơ lưu trong thư mục đơn vị này nhưng giấy tờ do phường/đơn vị khác ban hành (`49-192.pdf`)
+- **Nguồn phát hiện:** `Phường Trung Dũng` — `49-192.pdf` (tr.1–32)
+- **Tình huống thực tế:** File `49-192.pdf` nằm trong thư mục `Trung Dũng\Tư Pháp\input`, nhưng toàn bộ 31 `GIẤY KHAI SINH` (`62/2021`–`94/2021`) đều ghi nơi đăng ký và đóng dấu của `UBND phường Thanh Bình` (và tr.5 là `Tờ khai đăng ký khai sinh` của công dân `Nguyễn Thị Mai Thanh` gửi `UBND phường Thanh Bình`).
+- **Vấn đề / Rủi ro nếu chưa có rule:** Nếu điền mặc định `Tác giả văn bản` theo tên thư mục đơn vị (`UBND phường Trung Dũng`) sẽ sai toàn bộ cột `E` của tập hồ sơ.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 4):**
+  > Luôn xác định `Tác giả văn bản` trực tiếp từ cơ quan ban hành / nơi đăng ký / con dấu trên chính văn bản (hoặc người viết đối với tờ khai cá nhân), tuyệt đối không suy đoán hoặc điền cứng theo tên thư mục chứa file PDF.
+
+---
+
+## 5. Tờ số / Trang số (Cột `F`)
+
+### [ ] GP-005 | Quy ước xử lý bản scan trùng 100% cùng tờ số & Phụ lục tách rời ở cuối báo cáo
+- **Nguồn phát hiện:** `Xã An Hòa` — `3-14.pdf` (tr.29–30), `7-33.pdf` (tr.92–93 và tr.95)
+- **Tình huống thực tế:**
+  1. Một tờ giấy bị scan thành 2 trang PDF liên tiếp giống hệt nhau và cùng một tờ số (`28/UBND` tờ `34` ở `3-14.pdf`; `189/BC-UBND` tờ `229` ở `7-33.pdf`).
+  2. `Phụ lục 2` (`7-33.pdf` tr.95, ghi tờ `240`) được scan tách thành 1 trang riêng ngay sau Báo cáo `190/BC-UBND` (tr.94, ghi tờ `230`), bỏ qua các trang ruột `231–239`.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Chưa thống nhất nên giữ nguyên dòng scan trùng trong Excel kèm ghi chú hay bỏ dòng trùng, và với Phụ lục đính kèm không có số/ngày (như `Phụ lục 2`) nên tách thành 1 dòng riêng ở tờ `240` hay gộp vào khoảng tờ `230-240` của Báo cáo chính.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 5 & Mục 6):**
+  > - **Bản scan trùng 100% một tờ văn bản:** Giữ đủ dòng theo thứ tự trang PDF để đối soát 1–1 không sót trang, ghi nguyên tờ số bị trùng và ghi rõ ở `Ghi chú`: `Bản scan trùng văn bản <Số> và tờ số <Tờ>` (hoặc thống nhất loại bỏ nếu người dùng yêu cầu lọc trùng).
+  > - **Phụ lục / Biểu tách rời sau văn bản nhiều trang:** Tách thành 1 dòng riêng tại đúng tờ số của Phụ lục, để trống `Số, ký hiệu` và `Ngày tháng`, văn bản chính trước đó lấy khoảng tờ đến `(tờ phụ lục - 1)`, và ghi chú rõ ở dòng phụ lục: `Phụ lục đính kèm <Số văn bản chính>, không có số, ký hiệu và ngày tháng`.
+
+### [-] GP-007 | Văn bản kết thúc trọn vẹn trong 1 trang nhưng `Tờ số` văn bản kế tiếp bị nhảy cóc
+- **Nguồn phát hiện:** `Phường Long Bình Tân` — `6-28.pdf` (tr.94 tờ `113` → tr.95 tờ `134`; tr.95 tờ `134` → tr.96 tờ `137`)
+- **Tình huống thực tế:** Văn bản `98-TB/UBND` (tờ `113`) và `99/TB-UBND` (tờ `134`) đều đã hiển thị đầy đủ phần kết thúc, chữ ký và con dấu đỏ ngay cuối trang đầu tiên, nhưng văn bản kế tiếp lại đánh số tờ nhảy cách (`134`, `137`).
+- **Lý do bỏ qua (`[-]`):** Người dùng đã chốt quy tắc mặc định trong `guide.md` (Phần 1 – Mục 5): trang 1 đánh số `A`, trang 2 đánh số `B` (`B > A + 1`) thì **mặc định phải ghi khoảng `A-(B-1)`** (ví dụ `1` → `4` ghi `1-3`, không tô đỏ), kể cả khi trang đầu đã có chữ ký/con dấu do các tờ danh sách, phụ lục hoặc tài liệu đính kèm phía sau của văn bản đó không scan lên PDF.
+
+### [ ] GP-012 | Trang bìa tập tài liệu được đánh số `Tờ 1` và quét ở trang đầu PDF
+- **Nguồn phát hiện:** `Xã Hố Nai 3` — `2-N22.pdf` (tr.1), `2-N23.pdf` (tr.1)
+- **Tình huống thực tế:** Trang 1 của file PDF là tờ bìa đóng gáy tập tài liệu kỳ họp HĐND (`KỲ HỌP THỨ HAI HĐND XÃ KHÓA X`), có viết tay số tờ `1` ở góc trên bên phải; văn bản hành chính đầu tiên (`03/TB-HĐND` ở `2-N22.pdf`) nằm ở trang 2 với số tờ `2`.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Nếu coi trang bìa là 1 dòng văn bản sẽ làm sai lệch tổng số văn bản thực tế; ngược lại nếu bỏ qua không chú thích thì dòng `STT 1` lại bắt đầu từ `Tờ 2`, dễ bị hiểu nhầm là sót trang đầu.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 5 & Mục 6):**
+  > Khi trang đầu PDF là **trang bìa đóng gáy tập tài liệu** (không phải văn bản hành chính/tờ khai/danh sách) dù có đánh số tờ `1`, bỏ qua không lập thành dòng văn bản riêng và ghi chú rõ ở dòng `STT 1` (`Trang 1 PDF là bìa tập tài liệu (đánh tờ số 1)`).
+
+---
+
+## 6. Ghi chú & MSHSKT (Cột `G`, `H`)
+
+### [ ] GP-018 | Ký hiệu `MSHSKT` viết tay dạng gạch chéo (`1/4`, `1/5`, `1/4/5`, `1/2`) trên phôi Hộ tịch dễ bị đọc nhầm thành `114`, `115`
+- **Nguồn phát hiện:** `Phường Long Hưng` — `65-265.pdf` (tr.1–38), `65-266.pdf` (tr.1–37)
+- **Tình huống thực tế:** Trên Giấy chứng nhận kết hôn có nền hoa văn dày, mã hồ sơ kèm theo ở góc trên bên trái thường viết tay bằng dấu gạch chéo ngắn kiểu `1/4`, `1/5`, `1/2`, `1/4/5` hoặc `1/4,5`. Do nét gạch `/` dựng đứng gần giống chữ số `1`, worker rất dễ đọc nhầm `1/4` → `114`, `1/5` → `115`, hoặc bỏ sót hoàn toàn khi đứng trên nền hoa văn.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Cột `MSHSKT` (`H`) bị sai lệch không đồng nhất giữa các shard (shard đọc `1, 4`, shard đọc `114`, shard bỏ trống) và không khớp chuẩn phân tách `, ` trong `guide.md`.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 6):**
+  > Khi kiểm tra `MSHSKT` góc trên trái trên phôi Hộ tịch (Giấy chứng nhận kết hôn, Khai sinh...), lưu ý phân biệt nét gạch chéo `/` giữa các chữ số đơn (`1/4`, `1/5`, `1/2`, `1/4/5`) với số `1`: không ghép thành `114`/`115`, mà tách thành chuỗi số phân cách bằng dấu `, ` (`1, 4`, `1, 5`, `1, 2`, `1, 4, 5`). Đồng thời lưu ý khi `--auto-orient` lật nhầm phôi có nền hoa văn dày (`--zoom-pages`), dùng thêm `--auto-orient off` để soi thẳng đứng chính xác.
+
+### [ ] GP-022 | Góc trên trái viết lẫn mã số `Hồ sơ kèm theo` và cụm chữ mô tả giấy tờ kèm theo
+- **Nguồn phát hiện:** `Phường Trung Dũng` — `13-75.pdf` (tr.97), `13-76.pdf` (tr.11, 48), `43-172.pdf` (tr.14–15, 17–18), `43-173.pdf` (tr.13), `47-187.pdf` (tr.6), `49-192.pdf` (tr.9, 31), `49-193.pdf` (tr.12)
+- **Tình huống thực tế:** Ở góc trên bên trái phôi Hộ tịch, ngay sau hoặc dưới dãy số đánh dấu hồ sơ kèm theo có ghi tay thêm tên giấy tờ/thủ tục bằng chữ (ví dụ: `1, 2, 3, 4, 11, 16 thỏa thuận con chung`, `1, 2, 3, 4, 5 VB thỏa thuận quê quán cho con`, `1, 2 QĐ ly hôn`, `1, 11, Đơn nhận con`, `1, Giấy ra viện`, `Trích lục khai sinh`, `TLKH`).
+- **Vấn đề / Rủi ro nếu chưa có rule:** Dễ gộp cả chữ vào cột `H` (`Hồ sơ kèm theo`) làm sai định dạng danh sách mã số, hoặc bỏ sót phần chữ ghi chú nghiệp vụ.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 6):**
+  > Khi góc trên trái ghi lẫn cả dãy số `Hồ sơ kèm theo` và cụm chữ mô tả giấy tờ/lưu ý viết tay, tách phần dãy số phân cách bởi `, ` vào cột `H` (`Hồ sơ kèm theo` / `MSHSKT`) và đưa nguyên phần cụm chữ viết tay sang cột `G` (`Ghi chú`).
+
+---
+
+## 7. Nhận diện chữ viết tay, tên riêng & dấu thanh
+
+*(Chưa có đề xuất chờ duyệt mới.)*
+
+---
+
+## 8. Xuất Excel, kiểm tra trùng & quy trình chạy
+
+### [ ] GP-006 | Tự động tạo sheet kiểm tra header (`hdr-*.jpg`) & ảnh zoom ngày/số (`dates_zoom.jpg`) khi file trên 50 trang
+- **Nguồn phát hiện:** `Xã An Hòa` — `3-14.pdf` (193 trang), `7-33.pdf` (99 trang), `9-41.pdf` (94 trang)
+- **Tình huống thực tế:** Ảnh `montage-*.jpg` (8 trang/tấm) đọc tốt bố cục tổng thể, nhưng khi một hồ sơ dài (90–200 trang) có nhiều số viết tay nét mảnh, chữ ký/số mũ (`125A`, `222B`) hoặc ngày viết tay nhỏ, ghép thêm ảnh strip `top 23%` (`hdr-*.jpg`) và ảnh zoom `dates_zoom.jpg` trong `temp/<ten_ho_so>/` giúp đối soát gần như tuyệt đối mà tốn rất ít lượt đọc ảnh.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Nếu chỉ nhìn ảnh thu nhỏ 8 trang/tấm hoặc xuất từng trang lẻ `--pages` cho 30–40 trang sẽ tốn nhiều lượt đọc và dễ sót chữ số nhỏ (`06` vs `08`, `14` vs `24`, `228A` vs `229`).
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 2 – Quy trình 3 tầng):**
+  > Bổ sung gợi ý bước phụ trong `temp/<ten_ho_so>/`: đối với hồ sơ dài có nhiều số/ngày viết tay mờ hoặc nhiều Quyết định cần đọc `Điều 1`, gom crop vùng header (`hdr-*.jpg`) và vùng `Điều 1` (`dieu1-*.jpg`) vào `temp/<ten_ho_so>/` để đối chiếu hàng loạt nhanh và chính xác hơn.
+
+### [ ] GP-016 | Trang scan mờ/nhòe lỗi là bản scan trùng của trang rõ kế tiếp cùng tờ số
+- **Nguồn phát hiện:** `Xã An Viễn` — `55-212.pdf` (tr.33–34, `161/TTr-UBND`, tờ `46-47`)
+- **Tình huống thực tế:** Trang 33 PDF bị scan nhòe/mờ hoàn toàn khiến OCR ra ký tự rác, nhưng đối chiếu ảnh gốc cho thấy đó là bản scan lỗi trùng khớp 100% cùng tờ văn bản với trang 34 PDF rõ nét ngay sau đó.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Khác với bản scan rõ lặp lại 2 lần (`GP-005`), nếu tách 1 bản scan bị lỗi nhòe ra thành 1 dòng riêng sẽ tạo `STT` thừa không có giá trị tra cứu.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 5 & 6):**
+  > Khi một trang scan bị nhòe/lỗi hoàn toàn là bản quét lại của chính tờ văn bản rõ nét ngay liền kề (cùng số hiệu, ngày, đối tượng và tờ số), gộp thành 1 dòng mục lục theo trang rõ nét và ghi nhận ở `Ghi chú` (`Trang X PDF là bản scan mờ trùng của trang Y PDF`).
+
+### [ ] GP-011 | Trang scan bị lộn ngược 180° khiến OCR gắn nhầm `[---]` và dễ bị bỏ sót thành trang nối tiếp
+- **Nguồn phát hiện:** `Phường Long Bình Tân` — `25-96.pdf` (tr.45, 56, 58, 60)
+- **Tình huống thực tế:** Các trang `45` (`156/QĐ-UBND` tờ `70`), `56` (`177/QĐ-UBND` tờ `82`), `58` (`179/QĐ-UBND` tờ `84`) và `60` (`182/QĐ-UBND` tờ `86`) bị scan ngược đầu `180°`, khiến Tesseract OCR không đọc được Quốc hiệu/Số hiệu và gắn nhãn `[---]` trong `ocr_index.txt`.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Nếu dựa vào `ocr_index.txt` `[---]` hoặc nhìn thoáng qua bảng montage nhỏ có con dấu/nội dung ở trên cùng, rất dễ nhầm các trang lộn ngược này thành trang phụ nối tiếp của văn bản trước đó và bỏ sót hoàn toàn khỏi mục lục Excel.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 2 – Mục 2 & 3):**
+  > Khi kiểm tra `montage-*.jpg`, mọi trang có văn bản bị **xoay ngược `180°`** (đặc biệt các trang bị OCR gắn nhãn `[---]`) bắt buộc phải xoay lại `180°` khi ghép ảnh kiểm tra `--pages` để xác định chắc chắn là văn bản độc lập mới hay trang nối tiếp (`Điều 2, 3...`).
+
+### [x] GP-017 | Trang phụ lục/biểu/danh sách khổ ngang bị scan xoay 90° trong PDF dọc & cách tách dòng kèm theo văn bản mẹ
+- **Nguồn phát hiện:** `Xã An Viễn` — `54-209.pdf` (tr.8, 12, 13, 17, 31, 41, 48, 70, 85, 97–99, 106), `61-231.pdf` (tr.13 `18/KH-UBND`, tr.50–51 `61/KH-UBND`, tr.62–63 `74/KH-UBND`)
+- **Tình huống thực tế:** Các biểu tổng hợp, bảng kê, danh sách đính kèm báo cáo/kế hoạch có khổ ngang được đặt xoay `90°` trong file PDF kích thước dọc (`595×842`), khiến OCR không đọc được tiêu đề và gắn nhãn `[---]`, dẫn đến việc gom nhầm toàn bộ tờ số của các biểu/bảng kê này vào văn bản mẹ phía trước làm hụt số dòng mục lục.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Nếu không tự động xoay `90°` (`--auto-orient sideways` của `fast_pdf_prep.py`) và tách dòng riêng, rất dễ bỏ sót toàn bộ các bảng/biểu/danh sách đính kèm và làm sai khoảng `Tờ số/ Trang số` của văn bản chính.
+- **Đã cập nhật vào `guide.md` (Phần 1 – Mục 1, Mục 3 Nhóm B, Mục 5 & Phần 2 – Mục 4):**
+  > Mọi trang `Danh sách / Bảng kê / Thống kê / Biểu / Phụ lục` có đánh `Tờ số` riêng (bao gồm khổ ngang đã xoay đứng) bắt buộc tách thành dòng mục lục riêng ngay sau văn bản chính (ngắt `Tờ số` văn bản chính tại `tờ đầu bảng kê - 1`). Khi bảng kê ghi rõ `(Kèm theo <Loại VB> số: ... ngày ...)`, lấy đúng `Số, ký hiệu` và `Ngày tháng` của văn bản mẹ vào cột `B` và `C` và giữ nguyên cụm `(Kèm theo ...)` ở cột `D`; chỉ để trống cột `B` + `Ghi chú` khi bảng/danh sách độc lập không dẫn chiếu số, ký hiệu văn bản mẹ.
+
+### [x] GP-019 | `build_excel_from_json.py` chưa tự tô đỏ các bước nhảy tiến `Số, ký hiệu` (`n > prev + 1`) và số nguyên thuần không có `/ký_hiệu`
+- **Nguồn phát hiện:** `Phường Trung Dũng` — `13-75.pdf`, `13-76.pdf`, `13-77.pdf`, `26-121.pdf`, `28-125.pdf`, `43-172.pdf`, `47-186.pdf`, `47-188.pdf`, `49-192.pdf`, `49-193.pdf`, `56-211.pdf`
+- **Tình huống thực tế:** Hàm `evaluate_cell_red_flags` trong `tools/build_excel_from_json.py` dùng `DOC_NUM_SPLIT_RE` (yêu cầu dạng `số/hậu_tố`) và chỉ tự gắn cờ đỏ khi trùng hoặc đi lùi (`num_val < last_num_by_suffix[suffix]`), nên bỏ sót các bước nhảy tiến `n > prev + 1` (ví dụ `71/2021 → 73/2021`, `203/2021 → 205/2021`, `76/2024 → 78/2024`) và số nguyên thuần trên phôi hộ tịch cũ (`13 → 15`).
+- **Vấn đề / Rủi ro nếu chưa có rule:** Nếu tin hoàn toàn vào auto-red mặc định của `build_excel_from_json.py` mà không kiểm tra nhảy số tiến, ô `B` đứng sau chỗ khuyết số sẽ thiếu nền đỏ (`FFFF0000`) theo quy tắc `guide.md` Phần 1 – Mục 1.
+- **Đã cập nhật vào `tools/build_excel_from_json.py`:**
+  > Bổ sung `_parse_doc_num_parts` và cập nhật `evaluate_cell_red_flags` để tự bắt cả bước nhảy số tiến (`n > prev + 1`) lẫn số nguyên thuần không có hậu tố `/...`, đồng thời tự động ghi lý do cho mọi ô tô đỏ (`B`, `C`, `F`) vào cột `Ghi chú` (`G`).
+
+### [ ] GP-020 | `fast_pdf_prep.py --auto-orient sideways` có thể xoay nhầm `270°` trên trang `Giấy khai sinh` đứng có nền hoa văn dày
+- **Nguồn phát hiện:** `Phường Trung Dũng` — `28-126.pdf` (tr.23, 26, 33)
+- **Tình huống thực tế:** Một số trang `Giấy khai sinh` đã quét thẳng đứng nhưng có nền hoa văn guilloche dày đặc khiến heuristic nhận diện hướng chữ trong `--auto-orient sideways` nhận nhầm và xoay `270°` thành nằm ngang.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Ảnh montage/zoom bị xoay ngang giả tạo gây khó đọc hoặc hiểu nhầm là trang scan nằm ngang.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 2 – Mục 1):**
+  > Khi thấy trang phôi Hộ tịch hoa văn dày bị `--auto-orient sideways` xoay nhầm sang ngang, đối chiếu lại với `--rotate-pages <trang>:0` (hoặc `--auto-orient off` khi chạy `--zoom-pages`) để giữ trang ở hướng thẳng đứng gốc.

@@ -1,0 +1,56 @@
+### Xã/Phường: xa_ho_nai_3
+1-N1: 10 VB
+1-N2: 7 VB
+1-N3: 6 VB
+1-N8: 17 VB
+1-N9: 21 VB
+1-N10: 3 VB
+1-N11: 4 VB
+1-N12: 9 VB
+1-N13: 21 VB
+1-N14: 65 VB
+1-N15: 13 VB
+1-N16: 36 VB
+1-N17: 11 VB
+1-N18: 17 VB
+2-N19: 27 VB
+2-N20: 35 VB
+2-N21: 29 VB
+2-N22: 12 VB
+2-N23: 27 VB
+2-N25: 28 VB
+2-N26: 30 VB
+2-N27: 4 VB
+2-N28: 11 VB
+2-N28,1: 2 VB
+2-N29: 4 VB
+2-N30: 7 VB
+2-N31: 3 VB
+2-N32,1: 2 VB
+3-N32: 10 VB
+3-N39: 2 VB
+3-N65: 4 VB
+3-N66: 3 VB
+3-N67: 4 VB
+3-N68: 4 VB
+3-N69: 21 VB
+Cộng xã/phường: 35 file - 509 VB - 53 phút 55 giây
+
+### Xã/Phường: xa_an_vien
+54-209: 95 VB
+54-210: 17 VB
+55-211: 127 VB
+55-212: 118 VB
+56-214: 114 VB - 8 phút 25 giây
+56-216: 112 VB - 8 phút 24 giây
+58-225: 100 VB - 6 phút 5 giây
+60-228: 74 VB - 6 phút 21 giây
+60-229: 54 VB - 8 phút 58 giây
+60-230: 88 VB - 7 phút 10 giây
+61-231: 86 VB - 11 phút 21 giây
+61-232: 214 VB - 10 phút 44 giây
+61-233: 128 VB - 12 phút 9 giây
+62-234: 90 VB - 10 phút 36 giây
+Cộng xã/phường: 14 file - 1417 VB - 1 giờ 53 phút 19 giây
+
+Tổng: 49 file - 1926 VB - 2 giờ 47 phút 14 giây

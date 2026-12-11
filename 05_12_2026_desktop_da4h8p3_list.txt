@@ -1,0 +1,28 @@
+### Xã/Phường: xa_an_vien
+39-164: 197 VB - 7 phút 56 giây
+39-165: 201 VB - 2 phút 26 giây
+39-166: 221 VB - 2 phút 36 giây
+34-152: 197 VB - 6 phút 53 giây
+33-149: 155 VB - 3 phút 6 giây
+32-145: 196 VB - 4 phút 11 giây
+31-143: 193 VB - 3 phút 5 giây
+31-142: 186 VB - 5 phút 40 giây
+29-136: 129 VB - 3 phút 44 giây
+29-135: 126 VB - 3 phút 56 giây
+27-189: 51 VB - 4 phút 26 giây
+16-90: 23 VB - 3 phút 39 giây
+16-89: 165 VB - 3 phút 36 giây
+15-85: 135 VB - 3 phút 36 giây
+14-83: 64 VB - 3 phút 36 giây
+17-91: 111 VB - 4 phút 56 giây
+Cộng xã/phường: 16 file - 2350 VB - 1 giờ 7 phút 22 giây
+
+### Xã/Phường: phuong_hiep_hoa
+94-395: 31 VB - 5 phút 46 giây
+Cộng xã/phường: 1 file - 31 VB - 5 phút 46 giây
+
+### Xã/Phường: phuong_long_binh_tan
+61-328: 51 VB - 7 phút 50 giây
+Cộng xã/phường: 1 file - 51 VB - 7 phút 50 giây
+
+Tổng: 18 file - 2432 VB - 1 giờ 20 phút 58 giây

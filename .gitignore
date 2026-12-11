@@ -1,0 +1,55 @@
+# ==============================================================================
+# .gitignore cho dự án 01-ChinhLyHoSo
+# ==============================================================================
+
+# --- 1. Thư mục tạm & file trung gian xử lý PDF / OCR ---
+temp/
+*.log
+*.tmp
+*.bak
+
+# --- 2. Dữ liệu hồ sơ hành chính, ảnh scan & file kết quả ---
+# Cây thư mục 34 tỉnh / 3.321 xã (tạo lại bằng tools/create_vn_admin_folders.py)
+# cùng toàn bộ PDF, ảnh scan, TXT, ZIP và Excel hồ sơ
+HoSo-VietNam/
+
+# Dữ liệu đầu vào / đầu ra theo từng đơn vị trong cds/ (giữ lại cds/.agent/)
+cds/*/input/
+cds/*/output/
+cds/**/*.pdf
+cds/**/*.xlsx
+
+# File khóa tạm của Microsoft Excel
+~$*.xlsx
+~$*.xls
+
+# --- 3. Bảo mật & Credentials (Google Service Account, API keys) ---
+.env
+.env.*
+*.pem
+*.key
+*service-account*.json
+DayLenSheet/*.json
+
+# --- 4. Log & snapshot chạy script Google Sheets ---
+DayLenSheet/reports/*.jsonl
+DayLenSheet/reports/*.json
+
+# --- 5. Python cache & môi trường ảo ---
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- 6. IDE & Hệ điều hành ---
+# .vscode/settings.json được sinh cục bộ theo máy bởi tools/sync_antigravity_visibility.py
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
