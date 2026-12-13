@@ -56,6 +56,7 @@ Tiêu đề/trích yếu thường nằm chính giữa ngay dưới Quốc hiệ
     - **Khai tử (Báo tử):**
       - `Về việc đăng ký khai tử cho <Họ và tên>`
       - `Về việc trích lục khai tử cho <Họ và tên>`
+      - Với **`Giấy chứng tử`** *(kể cả `Giấy chứng tử (Bản chính)` / `(Bản sao)` hoặc `Giấy chứng tử của <Họ và tên>`)*: chuẩn hóa thành **`Về việc trích lục khai tử cho <Họ và tên>`**, **không quan tâm tới bản chính hay bản sao** *(không thêm `(Bản chính)`/`(Bản sao)` hay tiền tố `Giấy chứng tử` vào trích yếu; ví dụ: `Giấy chứng tử của Lê Văn Chánh` → **`Về việc trích lục khai tử cho Lê Văn Chánh`**)*.
     - **Kết hôn:**
       - `Về việc đăng ký kết hôn giữa <Họ và tên chồng> và <Họ và tên vợ>`
       - `Về việc trích lục kết hôn giữa <Họ và tên chồng> và <Họ và tên vợ>`
