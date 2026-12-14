@@ -218,3 +218,47 @@
 - **Vấn đề / Rủi ro nếu chưa có rule:** Ảnh montage/zoom bị xoay ngang giả tạo gây khó đọc hoặc hiểu nhầm là trang scan nằm ngang.
 - **Đề xuất nội dung thêm vào `guide.md` (Phần 2 – Mục 1):**
   > Khi thấy trang phôi Hộ tịch hoa văn dày bị `--auto-orient sideways` xoay nhầm sang ngang, đối chiếu lại với `--rotate-pages <trang>:0` (hoặc `--auto-orient off` khi chạy `--zoom-pages`) để giữ trang ở hướng thẳng đứng gốc.
+
+### [ ] GP-021 | Số văn bản phụ viết mũ/nhỏ ngay trước dấu `/` (`17A`, `18B`, `124A`, `152b`, `231A`) dễ bị bỏ sót trên montage
+- **Nguồn phát hiện:** `Phường Quyết Thắng` — `22-129_1.pdf` (`124A`, `140A`, `140B/QĐ-UBND`), `22-129_2.pdf` (tr.7 `152b/QĐ-UBND`), `22-130_1.pdf` (tr.12 `17A`, tr.15 `18B`, tr.23–28 `31A`–`34A`, tr.41 `48A`), `22-131_2.pdf` (tr.34 `231A/BC-UBND`)
+- **Tình huống thực tế:** Văn thư chèn chữ cái nhỏ/viết mũ (`A`, `B`, `b`) ngay sát dấu `/` của số văn bản (ví dụ `17^A/QĐ-XPVPHC`). Ở độ phân giải montage `2×2`, ký tự mũ dễ bị lẫn với số chính hoặc nhìn nhầm thành vết mực, khiến worker đọc thiếu chữ cái và tạo cờ trùng số giả với văn bản liền trước.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Nếu không zoom kiểm tra vùng `Số:` trước khi chốt trùng số, dễ ghi nhầm thành 2 văn bản trùng số gốc.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 1 & Phần 2):**
+  > Khi phát hiện 2 văn bản liên tiếp có dấu hiệu trùng số nguyên (đặc biệt trên dòng chấm điền tay), bắt buộc zoom vùng `Số, ký hiệu` để kiểm tra ký tự phụ viết mũ/viết nhỏ (`A`, `B`, `a`, `b`) ngay trước dấu `/`.
+
+### [ ] GP-022 | Dãy số văn bản đi dùng chung giữa nhiều hậu tố khác nhau & lỗi in khuyết loại VB (`187/-UBND`)
+- **Nguồn phát hiện:** `Phường Quyết Thắng` — `22-127_1.pdf` (`104/UBND -> 106/CV-UBND`), `22-130_2.pdf` (`175/QĐ-XPVPHC -> 176/QĐ-TTTV -> 177/QĐ-XPVPHC`), `22-131_2.pdf` (tr.3 in khuyết loại `187/-UBND` trước `188/BC-UBND`)
+- **Tình huống thực tế:** Nhiều tập hồ sơ dùng chung 1 dãy số đi cho các ký hiệu `/UBND` và `/CV-UBND` (hoặc `/QĐ-XPVPHC` và `/QĐ-TTTV`), hoặc bản gốc gõ thiếu phần loại văn bản sau dấu `/` (`187/-UBND`). Hiện `tools/build_excel_from_json.py` tách chuỗi kiểm tra theo từng hậu tố nên báo nhảy số nhầm cho các dòng hợp lệ kế tiếp và chưa tự tô đỏ lỗi khuyết loại `187/-UBND`.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Gắn cờ đỏ oan ở cột `B` cho các văn bản đánh số liên tiếp hợp lệ khác hậu tố, hoặc bỏ sót lỗi khuyết loại ở `187/-UBND`.
+- **Đề xuất cập nhật `tools/build_excel_from_json.py` / `guide.md`:**
+  > Bổ sung nhận diện khuyết loại giữa `/` và `-` (`187/-UBND`) vào `_is_incomplete_so_ky_hieu`, và cân nhắc tùy chọn hoặc rule kiểm tra liên thông giữa `/UBND` ↔ `/CV-UBND` khi chúng xen kẽ trong cùng 1 dãy số.
+
+### [ ] GP-023 | Đảo thứ tự scan 2 tờ liền kề (`106 -> 105`) làm `expand_default_to_so_ranges` kéo khoảng sai
+- **Nguồn phát hiện:** `Phường Quyết Thắng` — `22-130_2.pdf` (tr.5–6: `117/QĐ-XPVPHC` tờ `106` đứng trước `116/QĐ-XPVPHC` tờ `105`)
+- **Tình huống thực tế:** Khi 2 văn bản 1 tờ bị đảo thứ tự đóng/scan (`104 -> 106 -> 105 -> 107`), tờ `105` đứng ngay trước tờ `107` nên logic tự động `A-(B-1)` dễ kéo nhầm `105` thành `105-106`, làm mất dấu đảo trang thực tế và báo đỏ oan ở dòng tiếp theo (`107`).
+- **Vấn đề / Rủi ro nếu chưa có rule:** Sai `Tờ số` của trang bị đảo (`105` thành `105-106`) và gắn đỏ sai dòng ở tờ `107`.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 5):**
+  > Khi phát hiện 2 tờ đơn liên tiếp bị đảo thứ tự scan (`N -> N+2 -> N+1 -> N+3`), giữ nguyên tờ đơn `N+1` (không kéo thành `(N+1)-(N+2)`), chỉ tô đỏ cặp tờ đảo (`N+2`, `N+1`) và giữ hợp lệ tờ `N+3`.
+
+### [ ] GP-024 | Tờ số bổ sung có hậu tố chữ cái (`166a`, `241a`) chèn giữa hai tờ số nguyên liên tiếp
+- **Nguồn phát hiện:** `Phường Quyết Thắng` — `24-138.pdf` (tr.54 tờ `166a`), `24-140_3.pdf` (tr.19 tờ `241a`)
+- **Tình huống thực tế:** Khi văn thư chèn bổ sung 1 tờ bị sót giữa hai tờ đã đánh số nguyên (ví dụ giữa `166` và `167`, hoặc `241` và `242`), trên góc phải trang ghi tay hậu tố chữ cái (`166a`, `241a`). Hiện `build_excel_from_json.py` chưa có quy tắc riêng nên đánh dấu đỏ sai định dạng và có thể làm lệch mạch kiểm tra tờ trước/sau.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Nếu sửa ép về số nguyên hoặc kéo sai khoảng sẽ sai lệch so với mặt giấy gốc.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 5):**
+  > Khi trang văn bản ghi tay tờ số kèm hậu tố chữ cái (`166a`, `241a`, `198a-200`), giữ nguyên đúng ký hiệu ghi trên giấy, tô đỏ ô `F` kèm ghi chú `Tờ số chèn hậu tố ...` và không kéo khoảng vượt qua tờ chèn đó.
+
+### [ ] GP-025 | Đối chiếu liên thông số văn bản & tờ số giữa các tập tách (`_1`, `_2`, `_3`) để chống nhận nhầm chữ số viết tay
+- **Nguồn phát hiện:** `Phường Quyết Thắng` — `24-140_1.pdf` → `24-140_2.pdf` → `24-140_3.pdf`
+- **Tình huống thực tế:** Trong cùng một bộ hồ sơ tách nhiều tập (`24-140_1` kết thúc ở `264/QĐ-UBND` tờ `122`, `24-140_2` nối tiếp từ `265` tờ `123` đến `362` tờ `223`, `24-140_3` nối từ `363` tờ `224`), nét chữ số `2` viết cong mảnh ở tập 2 rất dễ bị đọc nhầm thành `1` (`166..180` thay vì `266..280`, hoặc `312..317` thay vì `322..327`).
+- **Vấn đề / Rủi ro nếu chưa có rule:** Nếu không đối chiếu điểm nối giữa tập trước và tập sau khi rà soát, hàng loạt số văn bản sẽ bị đọc lệch hàng trăm/chục và gây trùng số giả.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 2):**
+  > Với các hồ sơ tách nhiều phần (`_1`, `_2`, `_3`), luôn kiểm tra số văn bản cuối và tờ số cuối của tập trước để neo dải số đầu của tập sau, đồng thời kiểm tra chéo mẫu chữ số viết tay đặc trưng của văn thư (`2` cong, `8` hẹp, `7` có móc).
+
+### [ ] GP-026 | `Số: XX.2008` dùng dấu chấm `.` trên phôi `BTP/HT-2006-KS.1` & chữ số tháng in đè sát chữ `tháng` (`tháng1`..`tháng6`)
+- **Nguồn phát hiện:** `Phường Quyết Thắng` — `41-214.pdf`, `41-215.pdf`, `41-216.pdf`, `41-217.pdf`
+- **Tình huống thực tế:**
+  1. Phôi `Mẫu BTP/HT-2006-KS.1` ghi `Số: 01.2008`, `38.2008`... dùng dấu chấm `.` thay vì `/`; hiện `DOC_NUM_PARTS_RE` trong `tools/build_excel_from_json.py` chỉ tách theo `/` nên chưa tự phát hiện bước nhảy tiến (`36.2008 -> 38.2008`) hoặc trùng số có dấu chấm.
+  2. Nhiều tờ khai sinh in `Đăng ký ngày 2... tháng 1... năm 2008` có chữ số tháng in đè ngay lên chữ `g` của `tháng` (`tháng1`, `tháng2`, `tháng3`, `tháng4`, `tháng5`, `tháng6`), trên ảnh montage nhỏ rất dễ nhìn nhầm là khuyết tháng.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Bỏ sót tô đỏ nhảy số cột `B` khi số có dạng `N.YYYY` và ghi nhầm thành khuyết tháng đăng ký nếu không zoom vùng `bottom` kiểm tra kỹ chữ `tháng`.
+- **Đề xuất cập nhật `tools/build_excel_from_json.py` & `guide.md`:**
+  > Mở rộng `DOC_NUM_PARTS_RE` hỗ trợ hậu tố `.YYYY` (VD `38.2008`), và bổ sung lưu ý zoom vùng `bottom` khi thấy dòng `Đăng ký ngày ... tháng ...` có vẻ trống phần tháng trên phôi in kim `BTP/HT-2006-KS.1`.
