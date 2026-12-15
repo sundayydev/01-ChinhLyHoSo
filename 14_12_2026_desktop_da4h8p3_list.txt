@@ -1,0 +1,19 @@
+### Xã/Phường: ho_nai_3
+38-227: 221 VB
+38-228: 244 VB
+71-359: 55 VB
+85-410: 28 VB
+85-411: 31 VB
+85-412: 35 VB
+Cộng xã/phường: 6 file - 614 VB - 21 phút 55 giây
+
+### Xã/Phường: binh_tan
+27-142: 35 VB
+27-143: 141 VB
+27-145: 133 VB
+31-156: 48 VB
+31-157: 51 VB
+32-159: 48 VB
+Cộng xã/phường: 6 file - 456 VB - 49 phút 27 giây
+
+Tổng: 12 file - 1070 VB - 1 giờ 11 phút 22 giây

@@ -262,3 +262,10 @@
 - **Vấn đề / Rủi ro nếu chưa có rule:** Bỏ sót tô đỏ nhảy số cột `B` khi số có dạng `N.YYYY` và ghi nhầm thành khuyết tháng đăng ký nếu không zoom vùng `bottom` kiểm tra kỹ chữ `tháng`.
 - **Đề xuất cập nhật `tools/build_excel_from_json.py` & `guide.md`:**
   > Mở rộng `DOC_NUM_PARTS_RE` hỗ trợ hậu tố `.YYYY` (VD `38.2008`), và bổ sung lưu ý zoom vùng `bottom` khi thấy dòng `Đăng ký ngày ... tháng ...` có vẻ trống phần tháng trên phôi in kim `BTP/HT-2006-KS.1`.
+
+### [ ] GP-027 | Sổ hộ tịch kết hôn xen kẽ số nguyên thuần với hậu tố `/YYYY`, `.YYYY`, `/KH` cùng dãy liên tiếp
+- **Nguồn phát hiện:** `Phường Quyết Thắng` — `74-356.pdf`, `74-357.pdf`, `74-358.pdf`
+- **Tình huống thực tế:** Trong cùng một tập sổ đăng ký kết hôn, cán bộ lúc ghi số nguyên thuần (`36`, `59`, `77`), lúc ghi thêm năm hoặc ký hiệu loại sổ (`37/2007`, `46/2007`, `60/KH..65/KH`, `78.2007`, `79.2007`, `89.2007..99.2007`) trên cùng một mạch số thứ tự tăng dần `n, n+1`.
+- **Vấn đề / Rủi ro nếu chưa có rule:** `DOC_NUM_PARTS_RE` trong `tools/build_excel_from_json.py` mới chỉ bỏ hậu tố 2 chữ số năm `/(\d{1,2})`, nên tách `/2007`, `.2007`, `/KH` sang nhóm suffix riêng và tự tô đỏ giả là nhảy số (`36 -> 38` hoặc `77 -> 81`) dù thực tế số liền trước là `37/2007` hoặc `79.2007`.
+- **Đề xuất cập nhật `tools/build_excel_from_json.py` & `guide.md` (Phần 1 – Mục 1):**
+  > Mở rộng `_parse_doc_num_parts` cho nhóm hồ sơ hộ tịch để nhận diện hậu tố năm 4 chữ số (`/YYYY`, `.YYYY`) và hậu tố loại sổ hộ tịch (`/KH`, `/KS`, `/KT`) nằm trên cùng dãy số liên tiếp với số nguyên thuần, tránh tách nhóm gây tô đỏ giả cột `B`.
