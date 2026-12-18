@@ -102,26 +102,26 @@
 
 ## 4. Tác giả văn bản (Cột `E`)
 
-### [ ] GP-013 | Ký hiệu `-BCĐ` nhưng góc trên bên trái ghi `ỦY BAN NHÂN DÂN ...`
+### [x] GP-013 | Ký hiệu `-BCĐ` nhưng góc trên bên trái ghi `ỦY BAN NHÂN DÂN ...` *(Đã cập nhật vào `guide.md`)*
 - **Nguồn phát hiện:** `Xã An Viễn` — `54-210.pdf` (tr.10, `16/KH-BCĐ`)
 - **Tình huống thực tế:** Số hiệu văn bản mang hậu tố `-BCĐ` (`16/KH-BCĐ`), nhưng tiêu đề cơ quan góc trên bên trái ghi `ỦY BAN NHÂN DÂN XÃ AN VIỄN` (không phải dòng `BAN CHỈ ĐẠO...`) và nội dung ghi `UBND xã An Viễn lập Kế hoạch...`.
 - **Vấn đề / Rủi ro nếu chưa có rule:** Dễ máy móc suy từ hậu tố `-BCĐ` sang tác giả `Ban Chỉ đạo...` dù cơ quan ban hành trên đầu trang và con dấu là `UBND xã`.
 - **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 4):**
   > Phân biệt với trường hợp góc trái ghi rõ `BAN CHỈ ĐẠO...` / `HỘI ĐỒNG...`: nếu số hiệu có hậu tố `-BCĐ` nhưng góc trên bên trái và phần ký/thân văn bản thể hiện trực tiếp `ỦY BAN NHÂN DÂN xã ...`, vẫn giữ `Tác giả văn bản` là `UBND xã ...`.
 
-### [ ] GP-004 | Phân biệt cơ quan ban hành là Ban Chỉ đạo / Hội đồng / Công an xã trực thuộc UBND xã
+### [x] GP-004 | Phân biệt cơ quan ban hành là Ban Chỉ đạo / Hội đồng / Công an xã trực thuộc UBND xã *(Đã cập nhật vào `guide.md`)*
 - **Nguồn phát hiện:** `Xã An Hòa` — `7-33.pdf` (tr.22, 69, 81, 91, 97), `9-41.pdf` (tr.3, 19, 24, 46)
 - **Tình huống thực tế:** Trong cùng một tập hồ sơ UBND xã có xen lẫn văn bản mà góc trên bên trái ghi đơn vị cấp dưới/kiêm nhiệm (`UBND XÃ AN HÒA / BCĐ- CMC PCGD`, `UBND XÃ AN HÒA / BCĐ BẦU CỬ TRƯỞNG ẤP`, `UBND XÃ AN HÒA / HỘI ĐỒNG TĐKT`, `UBND XÃ AN HÒA / HỘI ĐỒNG NVQS`, `UBND XÃ AN HÒA / BAN CHỈ ĐẠO HÈ`, `CÔNG AN TP BIÊN HÒA / CÔNG AN XÃ AN HOÀ`) kèm mã số tương ứng (`.../BC-BCĐ`, `.../BC-HĐTĐKT`, `.../QĐ-HĐ`, `.../QĐ-BCĐ`, `.../BC-CAX`).
 - **Vấn đề / Rủi ro nếu chưa có rule:** Nếu gán hàng loạt `UBND xã <Tên xã>` cho cả file PDF thì sẽ sai `Tác giả văn bản` với các văn bản của Hội đồng, Ban chỉ đạo hoặc Công an xã.
 - **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 4):**
   > Không điền cứng một tên `Tác giả văn bản` cho toàn bộ file PDF nếu trong tập có văn bản mang tên Ban Chỉ đạo, Hội đồng hoặc Công an xã ở góc trái (kèm ký hiệu `/BC-BCĐ`, `/QĐ-HĐ`, `/BC-HĐTĐKT`, `/BC-CAX`...); phải đối chiếu góc trái từng văn bản để ghi đúng cơ quan ban hành thực tế (ví dụ: `Hội đồng NVQS xã An Hòa`, `Ban Chỉ đạo hè xã An Hòa`, `Hội đồng Thi đua - Khen thưởng xã An Hòa`, `Công an xã An Hòa`).
 
-### [ ] GP-023 | Tập hồ sơ lưu trong thư mục đơn vị này nhưng giấy tờ do phường/đơn vị khác ban hành (`49-192.pdf`)
+### [x] GP-023 | Tập hồ sơ lưu trong thư mục đơn vị này nhưng giấy tờ do phường/đơn vị khác ban hành (`49-192.pdf`) *(Đã cập nhật vào `guide.md` — `Tác giả` luôn là cơ quan/đơn vị, không lấy tên cá nhân)*
 - **Nguồn phát hiện:** `Phường Trung Dũng` — `49-192.pdf` (tr.1–32)
-- **Tình huống thực tế:** File `49-192.pdf` nằm trong thư mục `Trung Dũng\Tư Pháp\input`, nhưng toàn bộ 31 `GIẤY KHAI SINH` (`62/2021`–`94/2021`) đều ghi nơi đăng ký và đóng dấu của `UBND phường Thanh Bình` (và tr.5 là `Tờ khai đăng ký khai sinh` của công dân `Nguyễn Thị Mai Thanh` gửi `UBND phường Thanh Bình`).
+- **Tình huống thực tế:** File `49-192.pdf` nằm trong thư mục `Trung Dũng\Tư Pháp\input`, nhưng toàn bộ 31 `GIẤY KHAI SINH` (`62/2021`–`94/2021`) đều ghi nơi đăng ký và đóng dấu của `UBND phường Thanh Bình` (và tr.5 là `Tờ khai đăng ký khai sinh` gửi `UBND phường Thanh Bình`).
 - **Vấn đề / Rủi ro nếu chưa có rule:** Nếu điền mặc định `Tác giả văn bản` theo tên thư mục đơn vị (`UBND phường Trung Dũng`) sẽ sai toàn bộ cột `E` của tập hồ sơ.
-- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 4):**
-  > Luôn xác định `Tác giả văn bản` trực tiếp từ cơ quan ban hành / nơi đăng ký / con dấu trên chính văn bản (hoặc người viết đối với tờ khai cá nhân), tuyệt đối không suy đoán hoặc điền cứng theo tên thư mục chứa file PDF.
+- **Quy tắc đã cập nhật vào `guide.md` (Phần 1 – Mục 4):**
+  > Luôn xác định `Tác giả văn bản` trực tiếp từ cơ quan/đơn vị ban hành, thụ lý, nơi đăng ký hoặc con dấu trên chính văn bản (`UBND xã ...`, `UBND phường ...`, `Ban ... xã/phường ...`), tuyệt đối không ghi tên cá nhân và không suy đoán/điền cứng theo tên thư mục chứa file PDF.
 
 ---
 
@@ -269,3 +269,37 @@
 - **Vấn đề / Rủi ro nếu chưa có rule:** `DOC_NUM_PARTS_RE` trong `tools/build_excel_from_json.py` mới chỉ bỏ hậu tố 2 chữ số năm `/(\d{1,2})`, nên tách `/2007`, `.2007`, `/KH` sang nhóm suffix riêng và tự tô đỏ giả là nhảy số (`36 -> 38` hoặc `77 -> 81`) dù thực tế số liền trước là `37/2007` hoặc `79.2007`.
 - **Đề xuất cập nhật `tools/build_excel_from_json.py` & `guide.md` (Phần 1 – Mục 1):**
   > Mở rộng `_parse_doc_num_parts` cho nhóm hồ sơ hộ tịch để nhận diện hậu tố năm 4 chữ số (`/YYYY`, `.YYYY`) và hậu tố loại sổ hộ tịch (`/KH`, `/KS`, `/KT`) nằm trên cùng dãy số liên tiếp với số nguyên thuần, tránh tách nhóm gây tô đỏ giả cột `B`.
+
+### [ ] GP-028 | `Tờ khai` viết tay ghi tắt 2 chữ số năm (`186/12`) & phôi gõ nhầm 2 dấu gạch chéo (`205//2012`)
+- **Nguồn phát hiện:** `Phường Thống Nhất` — `33-170.pdf` (tr.6 `186/12`, tr.25–40 `205//2012`..`221//2012`)
+- **Tình huống thực tế:**
+  1. Khi thiếu bản chính `Giấy khai sinh` (`186/2012`), cán bộ chèn `Tờ khai đăng ký khai sinh` viết tay và ghi tắt số hiệu góc phải theo 2 chữ số năm (`186/12`) thay vì `186/2012`.
+  2. Một số phôi `Giấy khai sinh` gõ nhầm 2 dấu gạch chéo `//` (`205//2012`, `221//2012`).
+- **Vấn đề / Rủi ro nếu chưa có rule:** Nếu `build_excel_from_json.py` tách nhóm hậu tố `/12` riêng với `/2012` hoặc không chuẩn hóa `//` về `/`, dòng kế tiếp (`187/2012`) hoặc các dòng `//2012` sẽ bị đánh dấu nhảy số giả ở cột `B`.
+- **Đề xuất cập nhật `tools/build_excel_from_json.py` & `guide.md` (Phần 1 – Mục 1):**
+  > Chuẩn hóa các ký tự gạch chéo lặp (`//` → `/`) trong `Số, ký hiệu` và xem hậu tố năm 2 chữ số `/YY` (như `/12`) cùng mạch liên tục với `/YYYY` (`/2012`) trong cùng tập hồ sơ năm `20YY`.
+
+### [ ] GP-029 | Tập `Tờ khai cấp bản sao trích lục hộ tịch` viết tay (quy ước `Số, ký hiệu`, `Ngày tháng`)
+- **Nguồn phát hiện:** `Xã Hố Nai 3` — `132-608.pdf` (`2016`), `132-609.pdf` (`2016`), `132-610.pdf` (`2017`), `132-611.pdf` (`2018`)
+- **Tình huống thực tế:** Các tập `Tờ khai cấp bản sao trích lục hộ tịch` của công dân có số thụ lý viết tay góc trên phải ngay phía trên `Tờ số` (xen lẫn `/2016`, `/16`, số nguyên thuần), có ngày `Làm tại ... ngày ...` ở cuối tờ khai (đôi khi kèm ngày nhận khác ở góc trên phải), và gửi/nộp tại cơ quan đăng ký hộ tịch (`UBND xã/phường ...`).
+- **Vấn đề / Rủi ro nếu chưa có rule:** Nếu worker không thống nhất sẽ lấy nhầm ngày nhận góc trên phải, để trống `Số, ký hiệu`, hoặc điền nhầm tên cá nhân `Người yêu cầu` vào cột `Tác giả`.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 1, 2, 3):**
+  > Với tập `Tờ khai cấp bản sao trích lục hộ tịch`: lấy số thụ lý viết tay góc trên phải vào `Số, ký hiệu`; ưu tiên ngày `Làm tại ...` cuối tờ khai làm `Ngày tháng` (ghi chú ngày khác ở góc phải nếu lệch); cột `Trích yếu` dùng `Tờ khai cấp bản sao trích lục hộ tịch [hoặc khai sinh/kết hôn] cho <Họ và tên người được cấp>`; cột `Tác giả` theo quy tắc chung ở Mục 4 (**không** ghi tên người — lấy cơ quan tiếp nhận/đăng ký/xác nhận trên giấy như `UBND xã ...`, `UBND phường ...`; nếu không ghi tên cơ quan thì để trống + ghi chú).
+
+### [ ] GP-030 | Tập `Tờ khai đăng ký kết hôn` (`Mẫu TP/HT-1999-B.1`) chỉ scan mặt trước
+- **Nguồn phát hiện:** `Xã Hố Nai 3` — `140-639.pdf` (`1999`), `140-642.pdf` (`2000`), `140-643.pdf` (`2000`)
+- **Tình huống thực tế:** Các tập `Tờ khai đăng ký kết hôn` theo `Mẫu TP/HT-1999-B.1` phần lớn chỉ được scan mặt trước (thông tin Bên nam / Bên nữ), phần xác nhận và ngày tháng nằm ở mặt sau không có trong PDF (chỉ một số rất ít trang có dòng xác nhận ở cuối mặt trước).
+- **Vấn đề / Rủi ro nếu chưa có rule:** Dễ suy đoán ngày theo dòng bên cạnh hoặc điền nhầm tên cá nhân (`<Họ tên chồng> và <Họ tên vợ>`) vào cột `Tác giả`.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 2, 4):**
+  > Với `Tờ khai đăng ký kết hôn` chỉ scan mặt trước (khuyết phần xác nhận mặt sau): để trống cột `Ngày tháng` (tô đỏ ô `C` + ghi chú chỉ scan mặt trước); cột `Tác giả` **không** ghi tên cá nhân — lấy cơ quan/đơn vị xác nhận hoặc `Kính gửi` trên giấy (VD `UBND xã ...`), nếu mặt trước hoàn toàn không có tên cơ quan/đơn vị thì để trống + ghi chú chỉ scan mặt trước.
+
+### [ ] GP-031 | Tập `Tờ khai đăng ký khai sinh` / `Tờ khai đăng ký lại khai sinh` viết tay (`Số, ký hiệu` cuối tờ, `Ngày tháng` ở `Làm tại...`)
+- **Nguồn phát hiện:** `Phường An Bình` — `112-429.pdf`, `113-431.pdf`, `113-432.pdf`, `113-433.pdf`, `114-434.pdf`, `114-435.pdf`, `114-436.pdf`, `114-437.pdf` (2017)
+- **Tình huống thực tế:** Các tập lưu chủ yếu gồm `Tờ khai đăng ký khai sinh` / `Tờ khai đăng ký lại khai sinh` viết tay của công dân (đôi khi xen lẫn `Giấy khai sinh` in máy của UBND phường). Trên mẫu `Tờ khai`, số thụ lý/đăng ký được cán bộ viết tay (thường khoanh tròn) ở khoảng trống cuối trang gần ô `ĐÃ ĐỐI CHIẾU HỒ SƠ BẢN CHÍNH` hoặc bên lề dưới (có thể xen `/2017`, `/02`); dòng ngày đăng ký là `Làm tại ... ngày ... tháng ... năm ...` ở cuối tờ khai (khác với ngày sinh của trẻ ở giữa tờ và ngày giờ hẹn trả kết quả viết tay ở góc trên trái như `9g ngày 13/7/2017`); cơ quan thụ lý/tiếp nhận ghi ở dòng `Kính gửi: UBND phường/xã ...` hoặc con dấu.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Nếu không có quy ước riêng cho tập `Tờ khai đăng ký khai sinh`, worker dễ bỏ trống `Số, ký hiệu`, điền nhầm tên cá nhân `Người yêu cầu` làm `Tác giả`, rút gọn tiêu đề thành `Về việc đăng ký khai sinh...` giống `Giấy khai sinh`, hoặc lấy nhầm ngày hẹn góc trên trái / ngày sinh của trẻ làm `Ngày tháng văn bản`.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 1, 2, 3, 4):**
+  > Với `Tờ khai đăng ký [lại] khai sinh`:
+  > - **`Số, ký hiệu văn bản` (`B`):** Lấy số đăng ký viết tay ở cuối/lề tờ khai (giữ nguyên hậu tố như `/2017`, `/02` nếu có; để trống nếu không ghi).
+  > - **`Ngày tháng văn bản` (`C`):** Lấy ngày ở dòng `Làm tại ..., ngày ... tháng ... năm ...` cuối tờ khai (không lấy ngày sinh của trẻ và không lấy giờ/ngày hẹn ở góc trên trái).
+  > - **`Tên loại và trích yếu` (`D`):** Giữ đầy đủ `Tờ khai đăng ký khai sinh cho <Họ và tên trẻ>` hoặc `Tờ khai đăng ký lại khai sinh cho <Họ và tên trẻ>` (Title Case; ghi `Đăng ký lại` vào `Ghi chú`); chỉ dùng `Về việc đăng ký khai sinh cho <Họ và tên>` khi trang đó là `Giấy khai sinh`.
+  > - **`Tác giả văn bản` (`E`):** **Không** ghi tên cá nhân `Người yêu cầu`; luôn ghi cơ quan/đơn vị thụ lý, `Kính gửi`, đăng ký hoặc đóng dấu trên văn bản (VD `UBND phường ...`, `UBND xã ...`; để trống + ghi chú nếu không thấy tên cơ quan nào trên giấy).

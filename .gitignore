@@ -31,9 +31,10 @@ cds/**/*.xlsx
 *service-account*.json
 DayLenSheet/*.json
 
-# --- 4. Log & snapshot chạy script Google Sheets ---
-DayLenSheet/reports/*.jsonl
-DayLenSheet/reports/*.json
+# --- 4. Báo cáo (report), log & snapshot chạy script ---
+report/
+**/BAO-CAO-RA-SOAT.md
+DayLenSheet/reports/
 
 # --- 5. Python cache & môi trường ảo ---
 __pycache__/

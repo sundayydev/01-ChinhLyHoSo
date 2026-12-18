@@ -102,8 +102,16 @@ Quy đổi chuẩn 96 DPI giữa Google Sheets (`pixelSize`) và `openpyxl` (`wi
 - **Script chuẩn hóa hàng loạt**: dùng [format_output_excel.py](tools/format_output_excel.py) để áp dụng toàn bộ quy chuẩn trên cho file hoặc thư mục `output/`.
 - **Đẩy lên Google Sheets & định dạng tab mục lục (tên dạng `số hộp-số hồ sơ`)**:
   - Bắt buộc định dạng cỡ chữ `15` (`Times New Roman`), in đậm dòng `1`–`4` (dữ liệu không đậm), gộp riêng từng dòng `1`–`3` (`A1:G1`, `A2:G2`, `A3:G3`, chỉ gộp khi `B:G` trống), căn giữa ngang/dọc + `WRAP` + tự chỉnh chiều cao dòng, viền `SOLID` mảnh màu đen cho bảng `A`–`G` (hoặc `A`–`H` nếu có cột `H`) từ hàng `4` đến dòng dữ liệu cuối, đồng bộ màu nền **Đỏ (`#FF0000`)** trên đúng từng ô dữ liệu cụ thể, đặt đúng độ rộng cột theo pixel (`A: 46px, B: 140px, C: 100px, D: 310px, E: 110px, F: 75px, G: 70px`; **cột `H` và các cột sau giữ nguyên**), đồng thời **cắt bỏ toàn bộ hàng/cột trống thừa** (`rowCount = max_row`, `columnCount = col_count`).
+  - **Quy tắc chống lỗi biến cột `C` (Ngày tháng) và cột `F` (Tờ số) thành số serial (`39449`, `46054`, `01-Feb`) khi format trên Google Sheets:**
+    1. **Nguyên nhân:** Dữ liệu nhập/dán tay trước đó không có định dạng Text `@` bị Google Sheets tự parse thành `numberValue` (số serial ngày) nhưng vẫn hiển thị giả dạng `dd/mm/yyyy` hoặc `1-2`. Nếu áp dụng `numberFormat: {"type": "TEXT"}` trực tiếp lên các ô đang giữ `numberValue`, Sheets sẽ lộ số serial (`39449`, `46054`).
+    2. **Thứ tự 3 bước bắt buộc khi format sheet có sẵn:**
+       - **Bước 1 (Đọc trước khi format):** Đọc cả `FORMATTED_VALUE` lẫn `UNFORMATTED_VALUE` để phát hiện mọi ô `numberValue` ở cột `B`, `C`, `F`, `H`.
+       - **Bước 2 (Ép chuỗi chuẩn qua `RAW` trước):** Ghi đè các cột chuỗi bằng `gsheets mutate batch --value-input RAW` (chuẩn `dd/mm/yyyy` cho cột `C`, `1-2` cho cột `F`) để chuyển toàn bộ `numberValue` thành `stringValue`.
+       - **Bước 3 (Khóa `@` Text sau cùng):** Chỉ sau khi bước 2 xong mới chạy `raw-batch` áp dụng `numberFormat: {"type": "TEXT"}` lên `B5:H` (không ép `TEXT` lên cột `A` `STT` để giữ số nguyên thuần) kèm font, viền, căn lề và tự giãn dòng.
+    3. **Lệnh chuẩn khi format trực tiếp Google Sheets:**
+       - `python tools/format_gsheet_safe.py <spreadsheet_id> [--tab <tên_tab>] [--white-bg] [--clear-notes] --apply` (mặc định không có `--apply` là chế độ `dry-run` kiểm tra trước).
   - **Không định dạng các tab chữ** (ví dụ `Mẫu scan văn bản`) trừ khi được yêu cầu.
-  - Công cụ hỗ trợ: `python tools/push_to_gsheet.py <file.xlsx> <spreadsheet_id> <tab_name>` (hoặc `google-sheets-mcp\format-sheet.py` — xem trước khi chạy không kèm `--apply`, `--sheet <tên>` để chỉ định tab, tự sao lưu định dạng cũ vào `google-sheets-mcp\tmp\`).
+  - Công cụ đẩy từ `.xlsx`: `python tools/push_to_gsheet.py <file.xlsx> <spreadsheet_id> <tab_name>` (đã tự động chạy `--value-input RAW` trước khi format).
 
 ---
 

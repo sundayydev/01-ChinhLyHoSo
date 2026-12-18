@@ -66,6 +66,19 @@ def is_ho_tich_dossier(rows: list[dict[str, object]]) -> bool:
             hits += 1
     return (hits / len(rows)) >= 0.5
 ATTACHMENT_TITLE_RE = re.compile(r"(?i)(kèm\s+theo|bảng\s+kê\s+số|phụ\s+lục\s+số|danh\s+sách\b.*kèm\s+theo)")
+ORG_AUTHOR_RE = re.compile(
+    r"\b(?:"
+    r"ubnd|ủy\s*ban|uỷ\s*ban|hđnd|hội\s*đồng|ban|phòng|sở|bộ|cục|chi\s*cục|tổng\s*cục|"
+    r"công\s*an|đảng|đoàn|chi\s*bộ|mặt\s*trận|mttq|ubmttq|hội|liên\s*đoàn|tổng\s*liên\s*đoàn|"
+    r"văn\s*phòng|thanh\s*tra|tòa\s*án|toà\s*án|viện\s*kiểm\s*sát|thi\s*hành\s*án|"
+    r"trạm|trường|trung\s*tâm|bệnh\s*viện|viện|nhà\s*hộ\s*sinh|phòng\s*khám|"
+    r"công\s*ty|cty|doanh\s*nghiệp|hợp\s*tác\s*xã|htx|tập\s*đoàn|ngân\s*hàng|kho\s*bạc|"
+    r"bch|chỉ\s*huy|quân\s*sự|cơ\s*quan|đơn\s*vị|tổ\s*công\s*tác|tổ\s*dân\s*phố|tổ\s*nhân\s*dân|"
+    r"khu\s*phố|ấp|thôn|bản|buôn|xã|phường|thị\s*trấn|huyện|quận|thị\s*xã|thành\s*phố|tp\.?|tỉnh|"
+    r"bưu\s*điện|điện\s*lực|bảo\s*hiểm|bhxh|thuế|chi\s*nhánh|công\s*đoàn|tư\s*pháp|đại\s*sứ\s*quán|lãnh\s*sự\s*quán"
+    r")\b",
+    flags=re.IGNORECASE,
+)
 
 ARRAY_ROW_KEYS = (
     "page",
@@ -734,6 +747,17 @@ def run_audit(
                     "high",
                     "MISSING_REQUIRED_NO_NOTE",
                     f"Thiếu {', '.join(missing_parts)} nhưng chưa có Ghi chú.",
+                )
+            )
+
+        tac_gia = row["tac_gia"]
+        if isinstance(tac_gia, str) and not ORG_AUTHOR_RE.search(tac_gia):
+            flags.append(
+                make_flag(
+                    row,
+                    "high",
+                    "SUSPECT_PERSON_AUTHOR",
+                    f"Tác giả {tac_gia!r} nghi là tên cá nhân (bắt buộc là cơ quan/đơn vị như UBND xã/phường..., Ban... xã/phường...).",
                 )
             )
 

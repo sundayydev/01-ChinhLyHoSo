@@ -43,15 +43,17 @@
 #### 3. Tên loại và trích yếu nội dung văn bản (Cột `D`)
 Tiêu đề/trích yếu thường nằm chính giữa ngay dưới Quốc hiệu – Tiêu ngữ hoặc nằm phía trên bên trái ngay dưới `Số, ký hiệu văn bản`. Chia làm **2 nhóm quy tắc chuẩn hóa**:
 
++ **Quy tắc chung chuẩn hóa tên người (Áp dụng cho TOÀN BỘ giấy tờ — cả Hộ tịch lẫn Hành chính):**
+  - Mọi **Họ và tên cá nhân** trong trích yếu (cột `D`) bắt buộc chuẩn hóa sang dạng **viết hoa chữ cái đầu mỗi tiếng (Title Case)**, **KHÔNG** giữ nguyên chữ IN HOA toàn bộ theo phôi hoặc văn bản gốc.
+  - *Ví dụ:* `BÙI NGUYỄN MINH HUY` → **`Bùi Nguyễn Minh Huy`** *(ví dụ: `Về việc đăng ký khai sinh cho Bùi Nguyễn Minh Huy`, `Quyết định về việc khen thưởng cho ông Nguyễn Văn A`; không ghi `Về việc đăng ký khai sinh cho BÙI NGUYỄN MINH HUY`)*.
+
 + **Nhóm A – Hồ sơ TƯ PHÁP – HỘ TỊCH & GIẤY CHỨNG SINH:**
   - **Tuyệt đối KHÔNG thêm tiền tố tên loại giấy tờ kèm dấu hai chấm (`:`) ở đầu trích yếu** đối với hồ sơ hộ tịch (không ghi `Giấy khai sinh:`, `Giấy khai tử:`, `Giấy chứng nhận kết hôn:`, `Trích lục bổ sung hộ tịch:`, `Tờ khai cấp bản sao trích lục hộ tịch:`...).
-    - *Ví dụ:* Không ghi `Giấy khai sinh: Về việc đăng ký giấy khai sinh cho Nguyễn Đức Hoàng Ân` → **Chỉ ghi:** **`Về việc đăng ký giấy khai sinh cho Nguyễn Đức Hoàng Ân`**.
+    - *Ví dụ:* Không ghi `Giấy khai sinh: Về việc đăng ký khai sinh cho Nguyễn Đức Hoàng Ân` → **Chỉ ghi:** **`Về việc đăng ký khai sinh cho Nguyễn Đức Hoàng Ân`** *(không dùng tiền tố `Giấy khai sinh:` và không thêm chữ `giấy`)*.
   - **Riêng các văn bản là `Quyết định` hoặc `Tờ khai` trong hồ sơ hộ tịch** (như `Quyết định thay đổi, cải chính hộ tịch...`, `Quyết định về việc công nhận...`, `Tờ khai đăng ký việc...`): **vẫn giữ nguyên tên loại văn bản đầy đủ** (`Quyết định ...`, `Tờ khai ...`), **không** rút gọn bỏ tiền tố thành `Về việc ...`.
   - **Áp dụng đúng mẫu câu chuẩn theo từng loại hồ sơ hộ tịch:**
     - **Khai sinh:**
-      - `Về việc đăng ký giấy khai sinh cho <Họ và tên>`
-      - `Về việc đăng ký lại giấy khai sinh cho <Họ và tên>` *(nếu trên tờ văn bản/ghi chú có chữ đăng ký lại)*
-      - `Về việc đăng ký giấy khai sinh quá hạn cho <Họ và tên>` *(nếu có chữ quá hạn / trễ hạn)*
+      - `Về việc đăng ký khai sinh cho <Họ và tên>` *(không thêm chữ `giấy`; kể cả trường hợp `Đăng ký lại` hay `Quá hạn` / `Trễ hạn` vẫn dùng đúng mẫu này — **KHÔNG** ghi `Đăng ký lại`, `Quá hạn` vào cột trích yếu `D` mà đưa sang cột `Ghi chú` `G`)*
       - `Về việc trích lục khai sinh cho <Họ và tên>`
     - **Khai tử (Báo tử):**
       - `Về việc đăng ký khai tử cho <Họ và tên>`
@@ -128,9 +130,13 @@ Tiêu đề/trích yếu thường nằm chính giữa ngay dưới Quốc hiệ
       - Dòng 2 (`STT 13`, tr.13): `18/KH-UBND` | `23/02/2023` | `Danh sách các trường hợp chưa xử lý dứt điểm theo các kết luận thanh tra (Kèm theo Kế hoạch số: 18/KH-UBND ngày 23 tháng 02 năm 2023)` | `UBND xã An Viễn` | `45-54`
 
 #### 4. Tác giả văn bản (Cột `E`)
-+ Là cơ quan/đơn vị ban hành văn bản nằm ở góc trên cùng bên trái (hoặc xác nhận qua con dấu ở cuối văn bản khi góc trái bị mờ/rách).
-+ Thông thường trong cùng một tập file PDF sẽ có chung một `Tác giả văn bản` (ví dụ `UBND xã ...`, `UBND phường ...`). **Ủy ban nhân dân bắt buộc viết tắt thành `UBND`.**
-+ **Nếu không phát hiện được tác giả văn bản** trên trang giấy thì **bỏ trống ô `E` và ghi chú lại** vào cột `Ghi chú` (không tự điền cứng tên đơn vị mặc định khi không có căn cứ).
++ **TUYỆT ĐỐI KHÔNG ghi tên cá nhân / tên người** vào cột `Tác giả văn bản` (không ghi tên người ký như Chủ tịch/Phó Chủ tịch, và **không** ghi họ tên công dân / người yêu cầu / người khai / vợ chồng trong các `Tờ khai`, đơn từ...).
++ `Tác giả văn bản` **bắt buộc phải là tên cơ quan, đơn vị, tổ chức** ban hành, thụ lý hoặc xác nhận văn bản — thể hiện ở góc trên cùng bên trái, phần `Kính gửi`/nơi đăng ký/xác nhận, hoặc con dấu ở cuối văn bản, ghi kèm rõ địa danh xã/phường/thị trấn tương ứng:
+  - *Ví dụ chuẩn:* **`UBND xã ...`**, **`UBND phường ...`**, **`Ban Chỉ đạo ... xã ...`**, **`Ban ... xã/phường ...`**, **`Hội đồng ... xã/phường ...`**, **`Công an xã/phường ...`**, **`Đảng ủy xã/phường ...`**, **`HĐND xã/phường ...`**, **`UBMTTQ xã/phường ...`**, **`Trạm Y tế xã/phường ...`**...
+  - **Ủy ban nhân dân bắt buộc viết tắt thành `UBND`.**
++ **Đối với `Tờ khai` / đơn từ của công dân** (như `Tờ khai đăng ký khai sinh`, `Tờ khai đăng ký kết hôn`, `Tờ khai cấp bản sao trích lục hộ tịch`...): không lấy họ tên người khai / người yêu cầu làm `Tác giả văn bản`; phải ghi tên cơ quan/đơn vị tiếp nhận, đăng ký, xác nhận hoặc đóng dấu trên văn bản đó (ví dụ `UBND xã ...`, `UBND phường ...`).
++ **Phân biệt đúng cơ quan thực tế trên từng văn bản:** Không điền cứng một tên `UBND xã/phường ...` cho cả file PDF nếu trong tập có xen lẫn văn bản của Ban, Hội đồng, Công an hoặc đơn vị/phường/xã khác; đối chiếu trực tiếp góc trên bên trái, nơi đăng ký và con dấu của từng văn bản *(lưu ý: nếu số hiệu có hậu tố `-BCĐ` nhưng góc trên bên trái và phần ký/con dấu vẫn ghi trực tiếp `ỦY BAN NHÂN DÂN xã/phường ...` thì vẫn ghi `UBND xã/phường ...`)*.
++ **Nếu không phát hiện được cơ quan/đơn vị ban hành hay xác nhận** trên trang giấy (bị mờ/rách/khuyết, không có tên cơ quan và không có con dấu) thì **bỏ trống ô `E` và ghi chú lại** vào cột `Ghi chú` (không ghi tên cá nhân thay thế và không tự suy đoán theo tên thư mục khi không có căn cứ trên văn bản).
 
 #### 5. Tờ số / Trang số (Cột `F`)
 + Là số tờ của tập hồ sơ được **ghi viết tay bằng số ở góc trên cùng bên phải** của trang đầu văn bản.
@@ -168,7 +174,7 @@ Các thông tin đánh dấu viết tay thường nằm ở vùng đầu trang v
 + **Nội dung cột `Ghi chú` (Cột `G`):**
   - **Mọi trường hợp mờ, khó đọc, viết tay/viết đè, bị dấu che, cắt mép, khuyết một phần hoặc nghi ngờ cần đối chiếu lại với PDF** (ở bất kỳ cột nào: `B`, `C`, `D`, `E`, `F`...) **KHÔNG tô màu vàng — BẮT BUỘC ghi chú rõ vào cột `Ghi chú`** (ví dụ: `Số, ký hiệu – chữ số cuối viết tay khó đọc`, `Ngày tháng văn bản – ngày viết tay mờ chưa đọc rõ`, `Tờ số – mờ/cắt mép cần đối chiếu PDF`, `Tên cá nhân viết tay khó đọc cần đối chiếu PDF`...) để người dùng đối chiếu trực tiếp với file PDF gốc.
   - **Mọi ô bị tô ĐỎ ở cột `B`, `C` hoặc `F` đều bắt buộc ghi rõ lý do ngắn gọn vào cột `Ghi chú` (`G`)** (ví dụ: `Số, ký hiệu không liên tục/nhảy số (381 -> 385)`, `Số, ký hiệu đi lùi/không theo thứ tự (...)`, `Trùng Số, ký hiệu (...)`, `Khuyết Số, ký hiệu`, `Ngày tháng lệch năm hồ sơ (...)`, `Tờ số bị trùng/chồng hoặc đi lùi (...)` — `build_excel_from_json.py` tự động bổ sung và nối bằng `; `).
-  - Cột `Ghi chú` cũng dùng để ghi các câu chữ viết tay thực tế trên mặt giấy ở góc trên bên trái không thuộc danh sách hồ sơ kèm theo (như `Không kèm hs đính kèm`, `Sinh đôi cấp 1 giấy sinh...`, `Đơn xin xác nhận`...) và các lưu ý nghiệp vụ (`Đăng ký lại`, `Đăng ký quá hạn`...).
+  - Cột `Ghi chú` cũng dùng để ghi các câu chữ viết tay thực tế trên mặt giấy ở góc trên bên trái không thuộc danh sách hồ sơ kèm theo (như `Không kèm hs đính kèm`, `Sinh đôi cấp 1 giấy sinh...`, `Đơn xin xác nhận`...) và các lưu ý nghiệp vụ như `Đăng ký lại`, `Quá hạn` / `Đăng ký quá hạn` *(đặt ở cột `Ghi chú` `G`, **không** đưa vào cột Trích yếu `D`)*.
   - Nếu cùng 1 văn bản có nhiều ý ghi chú hợp lệ thì nối bằng dấu `; ` (ví dụ: `Đơn xin xác nhận; Đăng ký lại`); nếu không có ghi chú thì để trống `""`.
 
 #### 7. Không rõ thì để trống, không đoán — Áp dụng cho TẤT CẢ các cột (Nguyên tắc bắt buộc)
@@ -281,6 +287,7 @@ Chữ viết tay hay bị nét mực mờ hoặc lướt qua dấu; đồng th�
 
 3. **Xuất file `.xlsx` chuẩn mẫu & tính độc lập của Script/Bot:**
    + Ghi dữ liệu chuẩn xác vào file `.xlsx` theo cấu trúc mục lục mẫu (`7 cột A..G` cho hồ sơ hành chính thường, hoặc `8 cột A..H` — **bắt buộc dùng cột `H` tiêu đề `Hồ sơ kèm theo` đối với hồ sơ Tư pháp - Hộ tịch**, và dùng `MSHSKT` khi hồ sơ hành chính có mã số kèm theo; tuân thủ `excel_googlesheet_rules.md`). Không tự tạo cột `TSHSKT`.
+   + **Khi định dạng hoặc ghi dữ liệu lên Google Sheets:** Mọi thao tác ghi cột `B`, `C`, `F`, `H` bắt buộc dùng `--value-input RAW` (không dùng `USER_ENTERED` để tránh `1-2` bị đổi thành `01-Feb` hoặc ngày tháng biến thành số serial). Khi format lại các tab đã có trên Google Sheets, luôn chạy `python tools/format_gsheet_safe.py <spreadsheet_id> --apply` (đọc trước → ghi chuỗi `RAW` → mới khóa định dạng `@` Text) theo đúng Mục 4 của `excel_googlesheet_rules.md`.
    + Các script xử lý chạy độc lập (self-contained), sử dụng đường dẫn linh hoạt, không import chéo phụ thuộc lẫn nhau giữa các luồng/bot song song.
 
 4. **Quy tắc Highlight PDF phục vụ rà soát tay (2 Option):**
