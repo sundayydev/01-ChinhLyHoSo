@@ -25,7 +25,7 @@
   - `A1`: `MỤC LỤC VĂN BẢN, TÀI LIỆU`
   - `A2`: `Số, ký hiệu hồ sơ: <số_hồ_sơ>`
   - `A3`: `Năm: <năm>`
-- **Chiều cao hàng `1..3`**: tự chỉnh theo nội dung (hoặc `18.0` trên Excel).
+- **Chiều cao hàng `1..3`**: `24.0` pt trên Excel (đủ rộng cho `Times New Roman` 15 in đậm không bị cắt chữ); trên Google Sheets dùng `autoResizeDimensions`.
 - **Định dạng `A1:A3`**:
   - Font: `Times New Roman`, size `15`, `bold=True`, màu RGB `FF000000`.
   - Alignment: `horizontal="center"`, `vertical="center"`, `wrap_text=True`.
@@ -62,16 +62,22 @@
   - Không giữ bất kỳ hàng nào từ hàng `5` trở đi mà các cột nội dung (`B..G`, hoặc `B..H` nếu có cột `H`) đều trống — kể cả hàng trống hoàn toàn, hàng chỉ điền sẵn `STT` ở cột `A` hoặc hàng chỉ kẻ viền/tô định dạng dự phòng bên dưới dòng dữ liệu cuối cùng.
   - Tổng số hàng của bảng Excel (`ws.max_row`) phải dừng đúng tại dòng văn bản cuối cùng. Trên Google Sheets, sau khi ghi dữ liệu phải **cắt gọn số hàng và số cột (`gridProperties.rowCount = max_row`, `gridProperties.columnCount = col_count`)** để xóa toàn bộ hàng trắng thừa bên dưới dòng dữ liệu cuối cùng (như hàng `124..1000`).
 
-### 2.4. Độ rộng cột (`column_dimensions` & pixel trên Google Sheets)
-Quy đổi chuẩn 96 DPI giữa Google Sheets (`pixelSize`) và `openpyxl` (`width = round(px / 7, 2)`):
-- `A`: `46px` (`6.57`)
-- `B`: `140px` (`20.0`)
-- `C`: `100px` (`14.29`)
-- `D`: `310px` (`44.29`)
-- `E`: `110px` (`15.71`)
-- `F`: `75px` (`10.71`)
-- `G`: `70px` (`10.0`)
-- `H` và các cột sau (nếu có `Hồ sơ kèm theo` hoặc `MSHSKT`): **giữ nguyên độ rộng** trên Google Sheets (không ép co/giãn lại).
+### 2.4. Độ rộng cột (`column_dimensions` trên Excel & `pixelSize` trên Google Sheets)
+Trên Google Sheets dùng `pixelSize` (`COL_WIDTHS_PX`); trên Excel dùng độ rộng hiệu chuẩn cho `Times New Roman` size `15` để giữ đúng tỷ lệ hiển thị và không bị gãy giữa chữ `STT`, ngày `dd/mm/yyyy` hay `Tác giả`:
+- `A`: `46px` (Google Sheets) / `8.5` (Excel)
+- `B`: `140px` (Google Sheets) / `23.5` (Excel)
+- `C`: `100px` (Google Sheets) / `17.5` (Excel)
+- `D`: `310px` (Google Sheets) / `52.0` (Excel)
+- `E`: `110px` (Google Sheets) / `20.0` (Excel)
+- `F`: `75px` (Google Sheets) / `12.5` (Excel)
+- `G`: `70px` (Google Sheets) / `12.0` (Excel)
+- `H` và các cột sau (nếu có `Hồ sơ kèm theo` hoặc `MSHSKT`): `16.0` (Excel); **giữ nguyên độ rộng** trên Google Sheets (không ép co/giãn lại).
+
+### 2.5. Cấu hình trang in Excel (`Page Setup` khớp Print Preview Google Sheets)
+- **Khổ giấy & hướng trang**: `A4` (`PAPERSIZE_A4`), ngang (`ORIENTATION_LANDSCAPE`).
+- **Tỷ lệ trang (`fitToPage`)**: `fitToPage = True`, `fitToWidth = 1`, `fitToHeight = 0` (ép vừa khít 1 trang ngang, tự động ngắt trang dọc).
+- **Lề trang (inch)**: `left = 0.4`, `right = 0.4`, `top = 0.5`, `bottom = 0.5`, `header = 0.25`, `footer = 0.25`.
+- **Tùy chọn in & lặp tiêu đề**: `horizontalCentered = True`, `verticalCentered = False`, `gridLines = False` (chỉ in viền bảng đen từ hàng 4, không in lưới ô mờ), `showGridLines = True` khi xem trên màn hình, và `print_title_rows = "4:4"` (lặp lại hàng tiêu đề 4 ở mỗi trang in).
 
 ---
 
@@ -134,13 +140,13 @@ EXPECTED_HEADERS_7 = [
     "Ghi chú",
 ]
 EXPECTED_WIDTHS = {
-    "A": 6.57,
-    "B": 20.0,
-    "C": 14.29,
-    "D": 44.29,
-    "E": 15.71,
-    "F": 10.71,
-    "G": 10.0,
+    "A": 8.5,
+    "B": 23.5,
+    "C": 17.5,
+    "D": 52.0,
+    "E": 20.0,
+    "F": 12.5,
+    "G": 12.0,
 }
 
 

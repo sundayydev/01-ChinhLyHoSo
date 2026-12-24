@@ -18,7 +18,7 @@ Quy trình chuẩn hóa để đối chiếu thư mục `output/*.xlsx` với Go
 
 **Không dùng khi:**
 - Cần kiểm tra tiến độ `input/*.pdf` ↔ `output/*.xlsx` ↔ `temp/` → dùng skill `progress-checklist`.
-- Cần ghi log thống kê `*_list.txt` theo ngày/máy tại root → làm theo [output_list_rules.md](../../../output_list_rules.md).
+- Cần ghi log thống kê `*_list.txt` theo ngày/máy tại `logs/` → làm theo [docs/output_list_rules.md](../../../docs/output_list_rules.md).
 - Cần chỉnh sửa ô lẻ, công thức, hoặc thao tác Google Sheets tổng quát → dùng skill `gsheets`.
 
 ## Quick Reference

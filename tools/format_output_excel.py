@@ -39,7 +39,17 @@ COL_WIDTHS_PX = {
     "G": 70,
     "H": 90,
 }
-COL_WIDTHS = {col: round(px / 7.0, 2) for col, px in COL_WIDTHS_PX.items()}
+COL_WIDTHS = {
+    "A": 8.5,
+    "B": 23.5,
+    "C": 17.5,
+    "D": 52.0,
+    "E": 20.0,
+    "F": 12.5,
+    "G": 12.0,
+    "H": 16.0,
+}
+TITLE_ROW_HEIGHT = 24.0
 
 THIN_SIDE = Side(style="thin", color="FF000000")
 CELL_BORDER = Border(top=THIN_SIDE, bottom=THIN_SIDE, left=THIN_SIDE, right=THIN_SIDE)
@@ -175,6 +185,25 @@ def normalize_date_text(value: object) -> str | None:
     return text
 
 
+def _is_pure_black_color(color: object) -> bool:
+    """Return True when color is explicit RGB pure black (FF000000)."""
+    return (
+        color is not None
+        and getattr(color, "type", None) == "rgb"
+        and str(getattr(color, "rgb", "")).upper() == "FF000000"
+    )
+
+
+def _has_pure_black_thin_borders(border: openpyxl.styles.Border | None) -> bool:
+    """Return True when all four borders are thin solid pure black (FF000000)."""
+    if border is None:
+        return False
+    for side in (border.top, border.bottom, border.left, border.right):
+        if side is None or side.style != "thin" or not _is_pure_black_color(side.color):
+            return False
+    return True
+
+
 def is_red_fill(cell: openpyxl.cell.cell.Cell) -> bool:
     """Return True when cell has a solid red background fill."""
     fill = cell.fill
@@ -214,6 +243,54 @@ def extract_data_rows(ws: openpyxl.worksheet.worksheet.Worksheet, col_count: int
     return [row_vals for row_vals, _ in extract_data_rows_with_fills(ws, col_count)]
 
 
+def apply_sheet_layout(ws: openpyxl.worksheet.worksheet.Worksheet, col_count: int) -> None:
+    """Apply calibrated Excel column widths and A4-landscape fit-to-1-page-wide print setup."""
+    for idx in range(1, col_count + 1):
+        letter = openpyxl.utils.get_column_letter(idx)
+        ws.column_dimensions[letter].width = COL_WIDTHS[letter]
+
+    ws.views.sheetView[0].showGridLines = True
+    ws.page_setup.paperSize = ws.PAPERSIZE_A4
+    ws.page_setup.orientation = ws.ORIENTATION_LANDSCAPE
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.page_setup.fitToWidth = 1
+    ws.page_setup.fitToHeight = 0
+
+    ws.page_margins.left = 0.4
+    ws.page_margins.right = 0.4
+    ws.page_margins.top = 0.5
+    ws.page_margins.bottom = 0.5
+    ws.page_margins.header = 0.25
+    ws.page_margins.footer = 0.25
+
+    ws.print_options.horizontalCentered = True
+    ws.print_options.verticalCentered = False
+    ws.print_options.gridLines = False
+    ws.print_title_rows = "4:4"
+
+
+def write_title_header(
+    ws: openpyxl.worksheet.worksheet.Worksheet,
+    so_ho_so: str,
+    nam: str,
+    col_count: int,
+) -> None:
+    """Write rows 1..3 as separate horizontal merges matching Google Sheets layout."""
+    end_col_letter = openpyxl.utils.get_column_letter(col_count)
+    year_line = f"Năm: {nam}" if nam else "Năm:"
+    lines = (
+        "MỤC LỤC VĂN BẢN, TÀI LIỆU",
+        f"Số, ký hiệu hồ sơ: {so_ho_so}",
+        year_line,
+    )
+    for r, text in enumerate(lines, start=1):
+        ws.merge_cells(f"A{r}:{end_col_letter}{r}")
+        cell = ws.cell(r, 1, text)
+        cell.font = FONT_BOLD_15
+        cell.alignment = ALIGN_CENTER_WRAP
+        ws.row_dimensions[r].height = TITLE_ROW_HEIGHT
+
+
 def format_workbook(path: Path) -> tuple[int, int]:
     """Re-create workbook matching sheet 01-01 and Google Sheets rules; return (data_rows, col_count)."""
     src_wb = open_workbook_safe(path)
@@ -229,19 +306,8 @@ def format_workbook(path: Path) -> tuple[int, int]:
     ws.title = sanitize_sheet_title(path.stem)
 
     headers = HEADERS_7 + ([col8_header] if col_count == 8 and col8_header else [])
-    for idx in range(1, col_count + 1):
-        letter = openpyxl.utils.get_column_letter(idx)
-        ws.column_dimensions[letter].width = COL_WIDTHS[letter]
-
-    end_col_letter = openpyxl.utils.get_column_letter(col_count)
-    ws.merge_cells(f"A1:{end_col_letter}3")
-    for r in (1, 2, 3):
-        ws.row_dimensions[r].height = 18.0
-
-    year_line = f"Năm: {nam}" if nam else "Năm:"
-    ws["A1"] = f"MỤC LỤC VĂN BẢN, TÀI LIỆU\nSố, ký hiệu hồ sơ: {so_ho_so}\n{year_line}"
-    ws["A1"].font = FONT_BOLD_15
-    ws["A1"].alignment = ALIGN_CENTER_WRAP
+    apply_sheet_layout(ws, col_count)
+    write_title_header(ws, so_ho_so, nam, col_count)
 
     for c_idx, title in enumerate(headers, start=1):
         cell = ws.cell(4, c_idx, title)
@@ -280,10 +346,11 @@ def check_xlsx_for_gsheet(path: Path) -> list[str]:
     if ws.max_column not in (7, 8):
         errors.append(f"max_column={ws.max_column} (phải đúng 7 hoặc 8)")
 
-    expected_merge = f"A1:{'H' if ws.max_column == 8 else 'G'}3"
-    merges = [str(m) for m in ws.merged_cells.ranges]
-    if merges != [expected_merge]:
-        errors.append(f"Merged cells phải là [{expected_merge}], hiện tại: {merges}")
+    end_col = "H" if ws.max_column == 8 else "G"
+    expected_merges = {f"A1:{end_col}1", f"A2:{end_col}2", f"A3:{end_col}3"}
+    merges = {str(m) for m in ws.merged_cells.ranges}
+    if merges != expected_merges:
+        errors.append(f"Merged cells phải là {sorted(expected_merges)}, hiện tại: {sorted(merges)}")
 
     for m in ws.merged_cells.ranges:
         for r in range(m.min_row, m.max_row + 1):
@@ -295,12 +362,35 @@ def check_xlsx_for_gsheet(path: Path) -> list[str]:
                             f"Ô phụ {ws.cell(r, c).coordinate} trong vùng merge {m.coord} có dữ liệu: {v!r}"
                         )
 
-    a1_lines = (ws["A1"].value or "").split("\n") if isinstance(ws["A1"].value, str) else []
-    if len(a1_lines) != 3 or a1_lines[0] != "MỤC LỤC VĂN BẢN, TÀI LIỆU" or not a1_lines[1].startswith("Số, ký hiệu hồ sơ:") or not a1_lines[2].startswith("Năm:"):
-        errors.append(f"Nội dung A1 không đúng mẫu 3 dòng: {ws['A1'].value!r}")
+    a1_val = clean_text(ws["A1"].value) or ""
+    a2_val = clean_text(ws["A2"].value) or ""
+    a3_val = clean_text(ws["A3"].value) or ""
+    if a1_val != "MỤC LỤC VĂN BẢN, TÀI LIỆU" or not a2_val.startswith("Số, ký hiệu hồ sơ:") or not a3_val.startswith("Năm:"):
+        errors.append(f"Nội dung A1..A3 không đúng mẫu 3 dòng: {(a1_val, a2_val, a3_val)!r}")
 
-    if ws["A1"].font.name != "Times New Roman" or ws["A1"].font.size != 15 or not ws["A1"].font.bold:
-        errors.append(f"Font A1 chưa chuẩn: {ws['A1'].font.name} {ws['A1'].font.size} bold={ws['A1'].font.bold}")
+    for r in (1, 2, 3):
+        c = ws.cell(r, 1)
+        if c.font.name != "Times New Roman" or c.font.size != 15 or not c.font.bold or not _is_pure_black_color(c.font.color):
+            errors.append(
+                f"Font A{r} chưa chuẩn đen tuyền (FF000000): {c.font.name} {c.font.size} "
+                f"bold={c.font.bold} color={getattr(c.font.color, 'rgb', None)}"
+            )
+        rh = ws.row_dimensions[r].height
+        if rh is None or rh < 22.0:
+            errors.append(f"Chiều cao dòng {r} quá thấp ({rh}), cần >= 22.0 cho Times New Roman 15")
+
+    sp = ws.sheet_properties.pageSetUpPr
+    ps = ws.page_setup
+    if sp is None or sp.fitToPage is not True or ps.fitToWidth != 1 or ps.fitToHeight != 0:
+        errors.append(
+            f"Cấu hình in fitToPage chưa chuẩn (fitToPage={getattr(sp, 'fitToPage', None)}, "
+            f"fitToWidth={ps.fitToWidth}, fitToHeight={ps.fitToHeight})"
+        )
+    if str(ps.paperSize) != str(ws.PAPERSIZE_A4) or ps.orientation != ws.ORIENTATION_LANDSCAPE:
+        errors.append(f"Khổ giấy/hướng in chưa chuẩn A4 Landscape (paperSize={ps.paperSize}, orientation={ps.orientation})")
+    ptr = str(ws.print_title_rows or "")
+    if "4:4" not in ptr.replace("$", ""):
+        errors.append(f"Thiếu print_title_rows='4:4' lặp tiêu đề khi in (hiện tại: {ws.print_title_rows!r})")
 
     headers = [ws.cell(4, c).value for c in range(1, ws.max_column + 1)]
     if ws.max_column == 8:
@@ -308,6 +398,16 @@ def check_xlsx_for_gsheet(path: Path) -> list[str]:
             errors.append(f"Header dòng 4 chưa chuẩn (8 cột): {headers}")
     elif headers != HEADERS_7:
         errors.append(f"Header dòng 4 chưa chuẩn: {headers}")
+
+    for c in range(1, ws.max_column + 1):
+        c4 = ws.cell(4, c)
+        if c4.font.name != "Times New Roman" or c4.font.size != 15 or not c4.font.bold or not _is_pure_black_color(c4.font.color):
+            errors.append(
+                f"Ô {c4.coordinate} sai font/màu đen tuyền: {c4.font.name} {c4.font.size} "
+                f"bold={c4.font.bold} color={getattr(c4.font.color, 'rgb', None)}"
+            )
+        if not _has_pure_black_thin_borders(c4.border):
+            errors.append(f"Ô {c4.coordinate} thiếu viền thin màu đen tuyền (FF000000)")
 
     for c in range(1, ws.max_column + 1):
         letter = openpyxl.utils.get_column_letter(c)
@@ -336,8 +436,13 @@ def check_xlsx_for_gsheet(path: Path) -> list[str]:
                 errors.append(f"Ô {cell.coordinate} bắt đầu bằng ký tự dễ lỗi công thức: {val!r}")
             if cell.number_format != "@":
                 errors.append(f"Ô {cell.coordinate} thiếu number_format='@' (hiện tại: {cell.number_format!r})")
-            if cell.font.name != "Times New Roman" or cell.font.size != 15:
-                errors.append(f"Ô {cell.coordinate} sai font: {cell.font.name} {cell.font.size}")
+            if cell.font.name != "Times New Roman" or cell.font.size != 15 or not _is_pure_black_color(cell.font.color):
+                errors.append(
+                    f"Ô {cell.coordinate} sai font/màu đen tuyền: {cell.font.name} {cell.font.size} "
+                    f"color={getattr(cell.font.color, 'rgb', None)}"
+                )
+            if not _has_pure_black_thin_borders(cell.border):
+                errors.append(f"Ô {cell.coordinate} thiếu viền thin màu đen tuyền (FF000000)")
 
     wb.close()
     return errors

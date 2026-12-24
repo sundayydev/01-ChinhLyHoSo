@@ -13,6 +13,9 @@
   - Nếu là văn bản/danh sách/sổ/biểu độc lập **không** dẫn chiếu kèm theo số, ký hiệu văn bản chính: **bắt buộc để trống** ô `Số, ký hiệu văn bản` (`None` / `""`), tuyệt đối **không** điền dấu gạch ngang (`-`), số giả định hay chữ `"Không số"`; nếu khuyết một phần (ví dụ chỉ in sẵn `/QĐ-UBND` mà trống số) thì giữ phần có trên giấy hoặc để trống đúng thực tế — đồng thời **tô nền màu ĐỎ (`#FF0000`) trực tiếp vào đúng ô cột `B` đó** và **ghi rõ lý do vào cột `Ghi chú` (`G`)**.
 + **Kiểm tra chống sai sót OCR & Quy tắc tô màu trực tiếp tại ô cột `B` (`Số, ký hiệu văn bản`):**
   - Số văn bản thường là **chữ viết tay điền vào chỗ trống** trên phôi in sẵn (ví dụ `Số: 12 /QĐ-UBND`), OCR rất dễ bỏ sót số viết tay hoặc đọc nhầm dấu `/` thành `1`, `7`, `I` hoặc nhầm các cặp số `0 ↔ 6 ↔ 8 ↔ 9`, `1 ↔ 4 ↔ 7`, `3 ↔ 5 ↔ 8`. Bắt buộc nhìn trực tiếp ảnh `montage-*.jpg` (và ảnh zoom khi cần) để xác nhận từng chữ số và dấu gạch chéo `/`, gạch nối `-`.
+  - **Hậu tố chữ cái viết tay kiểu số mũ & số sửa đè:** Khi số hiệu có chữ cái viết tay nhỏ/số mũ ở phía trên bên phải (ví dụ `222^A/QĐ-UBND`, `184^A/BC-UBND`), bắt buộc soi ảnh zoom và giữ nguyên thành chuỗi liền không dấu mũ (`222A/QĐ-UBND`, `184A/BC-UBND`), không bỏ qua và không đánh dấu nhầm là trùng số. Nếu số có vết sửa đè rõ ràng (ví dụ `206` viết đè rõ lên `205`), lấy số sau khi sửa và **không cần ghi vào `Ghi chú`** (chỉ để trống và ghi chú khi viết đè/tẩy xóa mờ không đọc chắc chắn 100%).
+  - **Ký hiệu gõ lẫn dấu chấm, dấu gạch ngang, dấu gạch chéo trong cùng một dãy số:** Giữ nguyên dấu chấm/gạch như trên mặt giấy (ví dụ `01/BC.UBX`, `02/BC-UBX`, `03/BC.UBX`), nhưng khi xét liên tục và trùng số thì coi các ký hiệu chỉ khác dấu phân cách `.`, `-`, `/` (như `BC.UBX`, `BC-UBX`, `BC/UBX`) là **cùng một dãy số** để không báo nhảy số sai và không bỏ sót trùng/nhảy số thật.
+  - **Tập `Trích lục khai tử` lẫn đuôi ký hiệu (`/TLKT`, `/TLKT-BS`, `/<năm>/TLKT`):** Giữ nguyên đúng ký hiệu ghi trên mặt giấy (ví dụ `05/TLKT-BS`, `06/TLKT`, `31/2022/TLKT`), nhưng khi xét liên tục và trùng số thì coi các đuôi `/TLKT`, `/TLKT-BS`, `/<năm>/TLKT` thuộc **cùng một dãy số**, chỉ báo nhảy số/tô đỏ khi phần số thực sự bị ngắt.
   - **Thể hiện trạng thái lỗi/nghi vấn bằng màu nền trực tiếp tại đúng ô `B<dòng>`:**
     - **Tô nền màu ĐỎ (`#FF0000` / `FFFF0000`) tại ô `B<dòng>` kèm ghi rõ lý do vào cột `Ghi chú` (`G`)** (nối bằng `; ` nếu có nhiều ý) khi:
       1. **Trùng `Số, ký hiệu`:** Có từ 2 văn bản độc lập trở lên trong hồ sơ mang cùng phần số + hậu tố phụ (`01` và `1`, `26` và `26`, `5a` và `5a`; không tính trùng giữa số chính và số phụ như `5` với `5a` hay `38` với `38/1`) → tô đỏ tất cả các ô `B` bị trùng và ghi note `Trùng Số, ký hiệu (...)` vào cột `G` (trừ dòng Bảng kê/Danh sách/Phụ lục có cụm `Kèm theo...` văn bản mẹ).
@@ -26,6 +29,7 @@
 + **Quy tắc riêng cho Giấy khai sinh và các giấy đăng ký hộ tịch:**
   - Bắt buộc lấy **ngày đăng ký** ghi gần phần chữ ký của người ký / cán bộ hộ tịch (thường nằm ở cuối trang), **tuyệt đối không nhầm** với ngày tháng năm sinh trong phần nội dung hoặc năm in sẵn ở số quyển.
   - Phải kiểm tra đủ cả **ngày, tháng và năm** trên chính tờ văn bản đó (xuất ảnh trang đầy đủ `--pages` nếu ảnh crop đầu trang không thấy phần ngày đăng ký ở cuối trang).
+  - **Với `Giấy chứng nhận kết hôn (Bản sao)` (có cả `Ngày, tháng, năm đăng ký` và ngày ký bản sao):** Ưu tiên lấy `Ngày, tháng, năm đăng ký`; nếu để trống ngày đăng ký thì lấy ngày ký bản sao và ghi chú `Ngày đăng ký để trống, lấy ngày ký bản sao`; nếu hai ngày khác nhau thì lấy ngày đăng ký và ghi chú thêm ngày ký bản sao.
 + **Quy tắc đọc ngày viết tay nhỏ, mờ hoặc bị che khuất:**
   - Khi ngày tháng viết tay nhỏ, nét mảnh hoặc bị nét in sẵn, dấu chấm dòng (`...`), chữ ký hay **con dấu đỏ** đè lên, OCR gần như chắc chắn đọc sai hoặc bỏ sót → **phải phóng to vùng ngày trên ảnh gốc trang đầy đủ**, soi riêng từng chữ số.
   - So sánh nét chữ số của người ghi với các ngày đã đọc rõ trong cùng tập hồ sơ (và các bản do người dùng đã hiệu đính nếu có); chú ý các nét móc/nét ngang mảnh dễ bị sót (như nét ngang chữ `7`, bụng chữ `5`, vòng khép chữ `6`/`0`/`8`, số `1` đứng sát chữ *ngày*/*tháng*).
@@ -49,18 +53,20 @@ Tiêu đề/trích yếu thường nằm chính giữa ngay dưới Quốc hiệ
 
 + **Nhóm A – Hồ sơ TƯ PHÁP – HỘ TỊCH & GIẤY CHỨNG SINH:**
   - **Tuyệt đối KHÔNG thêm tiền tố tên loại giấy tờ kèm dấu hai chấm (`:`) ở đầu trích yếu** đối với hồ sơ hộ tịch (không ghi `Giấy khai sinh:`, `Giấy khai tử:`, `Giấy chứng nhận kết hôn:`, `Trích lục bổ sung hộ tịch:`, `Tờ khai cấp bản sao trích lục hộ tịch:`...).
-    - *Ví dụ:* Không ghi `Giấy khai sinh: Về việc đăng ký khai sinh cho Nguyễn Đức Hoàng Ân` → **Chỉ ghi:** **`Về việc đăng ký khai sinh cho Nguyễn Đức Hoàng Ân`** *(không dùng tiền tố `Giấy khai sinh:` và không thêm chữ `giấy`)*.
-  - **Riêng các văn bản là `Quyết định` hoặc `Tờ khai` trong hồ sơ hộ tịch** (như `Quyết định thay đổi, cải chính hộ tịch...`, `Quyết định về việc công nhận...`, `Tờ khai đăng ký việc...`): **vẫn giữ nguyên tên loại văn bản đầy đủ** (`Quyết định ...`, `Tờ khai ...`), **không** rút gọn bỏ tiền tố thành `Về việc ...`.
+    - *Ví dụ:* Không ghi `Giấy khai sinh: Về việc đăng ký khai sinh cho Nguyễn Đức Hoàng Ân` → **Chỉ ghi:** **`Về việc đăng ký khai sinh cho Nguyễn Đức Hoàng Ân`** *(không dùng tiền tố `Giấy khai sinh:` và không thêm chữ `giấy` cho mọi trường hợp khai sinh)*.
+  - **Riêng các văn bản là `Quyết định` hoặc `Tờ khai` khác trong hồ sơ hộ tịch** (như `Quyết định thay đổi, cải chính hộ tịch...`, `Quyết định về việc công nhận...`, `Tờ khai đăng ký việc cải chính...`): **vẫn giữ nguyên tên loại văn bản đầy đủ** (`Quyết định ...`, `Tờ khai ...`), **không** rút gọn bỏ tiền tố thành `Về việc ...` — **ngoại trừ `Tờ khai đăng ký khai sinh` / `Tờ khai đăng ký lại khai sinh` / `Tờ khai đăng ký quá hạn khai sinh` và `Tờ khai đăng ký kết hôn` bắt buộc chuẩn hóa thành `Về việc đăng ký ...`** theo mục Khai sinh & Kết hôn bên dưới.
   - **Áp dụng đúng mẫu câu chuẩn theo từng loại hồ sơ hộ tịch:**
     - **Khai sinh:**
-      - `Về việc đăng ký khai sinh cho <Họ và tên>` *(không thêm chữ `giấy`; kể cả trường hợp `Đăng ký lại` hay `Quá hạn` / `Trễ hạn` vẫn dùng đúng mẫu này — **KHÔNG** ghi `Đăng ký lại`, `Quá hạn` vào cột trích yếu `D` mà đưa sang cột `Ghi chú` `G`)*
-      - `Về việc trích lục khai sinh cho <Họ và tên>`
+      - Đăng ký khai sinh thường *(áp dụng cho cả `Giấy khai sinh` lẫn `Tờ khai đăng ký khai sinh`)*: `Về việc đăng ký khai sinh cho <Họ và tên>` *(không giữ tiền tố `Tờ khai` và không thêm chữ `giấy`)*
+      - Đăng ký lại *(khi có `Đăng ký lại`, kể cả `Giấy khai sinh` lẫn `Tờ khai đăng ký lại khai sinh`)*: `Về việc đăng ký lại khai sinh cho <Họ và tên>` *(không thêm chữ `giấy`)*
+      - Quá hạn *(khi có `Quá hạn` / `Trễ hạn`, kể cả `Giấy khai sinh` lẫn `Tờ khai đăng ký [quá hạn] khai sinh`)*: `Về việc đăng ký quá hạn khai sinh cho <Họ và tên>` *(không thêm chữ `giấy`)*
+      - Trích lục: `Về việc trích lục khai sinh cho <Họ và tên>`
     - **Khai tử (Báo tử):**
       - `Về việc đăng ký khai tử cho <Họ và tên>`
       - `Về việc trích lục khai tử cho <Họ và tên>`
       - Với **`Giấy chứng tử`** *(kể cả `Giấy chứng tử (Bản chính)` / `(Bản sao)` hoặc `Giấy chứng tử của <Họ và tên>`)*: chuẩn hóa thành **`Về việc trích lục khai tử cho <Họ và tên>`**, **không quan tâm tới bản chính hay bản sao** *(không thêm `(Bản chính)`/`(Bản sao)` hay tiền tố `Giấy chứng tử` vào trích yếu; ví dụ: `Giấy chứng tử của Lê Văn Chánh` → **`Về việc trích lục khai tử cho Lê Văn Chánh`**)*.
     - **Kết hôn:**
-      - `Về việc đăng ký kết hôn giữa <Họ và tên chồng> và <Họ và tên vợ>`
+      - `Về việc đăng ký kết hôn giữa <Họ và tên chồng> và <Họ và tên vợ>` *(áp dụng cho cả `Giấy chứng nhận kết hôn` lẫn `Tờ khai đăng ký kết hôn`: luôn chuyển `Tờ khai đăng ký kết hôn ...` → `Về việc đăng ký kết hôn ...`, không giữ tiền tố `Tờ khai`)*
       - `Về việc trích lục kết hôn giữa <Họ và tên chồng> và <Họ và tên vợ>`
     - **Thay đổi, cải chính, bổ sung hộ tịch:**
       - Giữ nguyên tên loại văn bản đầy đủ: `Quyết định về việc thay đổi, cải chính, bổ sung hộ tịch cho <Họ và tên>` *(hoặc ghi đúng tiêu đề đầy đủ trên văn bản gốc như `Quyết định thay đổi, cải chính hộ tịch cho <Họ và tên>`, `Tờ khai đăng ký việc cải chính...`)*
@@ -78,7 +84,7 @@ Tiêu đề/trích yếu thường nằm chính giữa ngay dưới Quốc hiệ
     - Trường hợp trên giấy chứng sinh **có ghi tên dự định đặt của con** thì ghi: **`Giấy chứng sinh của <Họ và tên con>`**.
 
 + **Nhóm B – Văn bản HÀNH CHÍNH, ĐẢNG, ĐOÀN THỂ:**
-  - **Bắt buộc có Tên loại văn bản đứng đầu trích yếu** (ví dụ: `Quyết định về việc...`, `Công văn về việc...`, `Thông báo về việc...`, `Kế hoạch về việc...`, `Báo cáo về việc...`, `Tờ trình về việc...`), viết hoa chữ cái đầu câu.
+  - **Bắt buộc có Tên loại văn bản đứng đầu trích yếu** (ví dụ: `Quyết định về việc...`, `Công văn về việc...`, `Thông báo về việc...`, `Kế hoạch về việc...`, `Báo cáo về việc...`, `Tờ trình về việc...`, `Giấy mời về việc...`), viết hoa chữ cái đầu câu.
   - **Đối chiếu cột `Số, ký hiệu văn bản` kết hợp tiêu đề in hoa trên văn bản để xác định đúng Tên loại văn bản:**
     - `QĐ` → **Quyết định** *(hoặc **Quy định** nếu tiêu đề văn bản ghi `QUY ĐỊNH`)* | `QyĐ` → **Quy định**
     - `KH` → **Kế hoạch** | `BC` → **Báo cáo** | `TB` → **Thông báo**
@@ -102,7 +108,7 @@ Tiêu đề/trích yếu thường nằm chính giữa ngay dưới Quốc hiệ
     - Nếu tiêu đề gốc không có `V/v` / `Về việc` (ví dụ `Kiện toàn Hội đồng...`, `Tuyên truyền, vận động...`), ghép tự nhiên đúng văn phong hành chính: `Quyết định kiện toàn Hội đồng...` (hoặc `Quyết định về việc kiện toàn Hội đồng...`), `Kế hoạch Tuyên truyền, vận động...`.
   - **Văn bản đi dạng `"Kính gửi: ..."` (không có dòng trích yếu riêng):** chuyển thành **`Gửi ...`**.
   - **Quy tắc liệt kê thành phần tham gia (1 đến 4 người/tổ chức):**
-    - Với Công văn, Tờ trình, Báo cáo, Quyết định có thành phần tham gia/đối tượng **chịu tác động trực tiếp** từ **1 đến 4 người (hoặc tổ chức)** thì **đưa đầy đủ tất cả vào trích yếu** (kiểm tra trong nội dung trang đầu hoặc mục `Điều 1`; không gom người chỉ được nhắc làm nguyên nhân, bối cảnh hoặc người liên quan).
+    - Với Công văn, Tờ trình, Báo cáo, Quyết định, Giấy mời có thành phần tham gia/đối tượng **chịu tác động trực tiếp** từ **1 đến 4 người (hoặc tổ chức)** thì **đưa đầy đủ tất cả vào trích yếu** (kiểm tra trong nội dung trang đầu hoặc mục `Điều 1`; không gom người chỉ được nhắc làm nguyên nhân, bối cảnh hoặc người liên quan).
     - Nếu **nhiều hơn 4 người/tổ chức** thì không cần liệt kê hết toàn bộ danh sách dài (giữ gọn trích yếu khái quát hoặc chỉ nêu đại diện kèm `"..."` khi cần phân biệt).
   - **Nguyên tắc giữ nguyên tiêu đề gốc (Áp dụng cho mọi loại văn bản):**
     - **Không tự ý rút gọn, tóm tắt hoặc tự diễn đạt lại phần tiêu đề gốc.** Trích yếu phải giữ nguyên phần tiêu đề gốc sau đó mới thêm đối tượng ở cuối, **tuyệt đối không chen đối tượng vào giữa tiêu đề**.
@@ -112,6 +118,11 @@ Tiêu đề/trích yếu thường nằm chính giữa ngay dưới Quốc hiệ
     - *Ví dụ 1 (Cá nhân / Hộ gia đình):* Trên giấy ghi `QUYẾT ĐỊNH / Về việc trao tặng nhà tình thương`, trong `Điều 1` ghi `Trao tặng nhà tình thương cho hộ Ông Danh Phol. Thường trú: Thôn Hiếu Phong...` → Trích yếu chuẩn ghi: **`Quyết định về việc trao tặng nhà tình thương cho hộ ông Danh Phol (thôn Hiếu Phong)`** (hoặc gọn: **`Quyết định về việc trao tặng nhà tình thương cho hộ ông Danh Phol`**).
     - *Ví dụ 2 (Công ty / Nhà thầu / Tổ chức):* Trên giấy ghi `QUYẾT ĐỊNH / Về việc phê duyệt kết quả đấu thầu rộng rãi / Gói thầu: Số 1 (Xây lắp). / Công trình: Xây dựng mới trụ sở làm việc UBND xã An Hòa.`, trong `Điều 1` ghi `...Nhà thầu được đề nghị trúng thầu: Công ty CP Đầu tư Kiến trúc và Xây dựng D.T.C.` → Trích yếu chuẩn ghi: **`Quyết định về việc phê duyệt kết quả đấu thầu rộng rãi gói thầu số 1 (Xây lắp) thuộc dự án xây dựng mới trụ sở làm việc UBND xã An Hòa đối với Công ty CP Đầu tư Kiến trúc và Xây dựng D.T.C`**.
     - *Ví dụ 3 (Quyết định bổ nhiệm / miễn nhiệm chức danh ở khu phố, ấp, tổ nhân dân):* Trên giấy ghi `QUYẾT ĐỊNH / Bổ nhiệm Tổ trưởng Tổ nhân dân thuộc khu phố Thái Hòa Phường Long Bình Tân`, trong `Điều 1` ghi `Bổ nhiệm ông Ngô Thanh Bình giữ chức vụ Tổ trưởng tổ 4 Khu phố Thái Hòa...` → **KHÔNG** viết thành *`"Quyết định bổ nhiệm ông Ngô Thanh Bình giữ chức vụ..."`*, mà giữ nguyên tiêu đề gốc + nối đối tượng ở cuối: **`Quyết định bổ nhiệm Tổ trưởng Tổ nhân dân thuộc khu phố Thái Hòa phường Long Bình Tân cho ông Ngô Thanh Bình`**.
+  - **Quy tắc bắt buộc với Giấy mời (`.../GM-UBND`, `.../GM-...`):**
+    - Giấy mời thường **không có dòng trích yếu `V/v ...` dưới số hiệu**, mà trình bày tiêu đề `GIẤY MỜI`, tiếp theo là `Kính gửi:` / `Trân trọng kính mời:`, phần **`Nội dung:`** (hoặc nội dung buổi họp/làm việc/kiểm tra/khảo sát trong thân văn bản), `Thời gian:` và `Địa điểm:`.
+    - **Cấu trúc trích yếu chuẩn:** Bắt buộc mở đầu bằng **`Giấy mời về việc <nội dung chính của buổi họp/làm việc/kiểm tra/khảo sát...>`** (lấy trọn nội dung mục đích mời trong phần `Nội dung:` hoặc thân giấy; không ghi chung chung `Giấy mời họp` khi thân giấy có nêu rõ nội dung, và không lặp chữ `Giấy mời`).
+    - **Bổ sung đối tượng liên quan trực tiếp (1–4 cá nhân/hộ gia đình/tổ chức):** Nếu buổi họp/làm việc/kiểm tra/khảo sát gắn với đối tượng cụ thể (cá nhân, hộ gia đình, tổ chức) trong thân văn bản, nối đối tượng đó ở cuối bằng **`đối với ...`** (hoặc `cho ...` / `của ...` phù hợp ngữ cảnh; chuẩn hóa họ tên sang Title Case). **Không** đưa `Thời gian`, `Địa điểm` hay danh sách thành phần `Kính gửi:` vào trích yếu.
+    - *Ví dụ chuẩn:* `xx/GM-UBND` → **`Giấy mời về việc phối hợp kiểm tra, khảo sát nội dung báo cáo đoàn thanh tra liên ngành đối với bà Phạm Thị Hạnh`**.
   - **Quy tắc giới hạn bổ sung (Chống thừa đối tượng & diễn biến):**
     - **Không bổ sung tên người chỉ được nhắc đến như nguyên nhân, bối cảnh hoặc người liên quan**, khi họ không phải là đối tượng chịu tác động trực tiếp của văn bản (ví dụ: cá nhân được nêu làm bối cảnh vụ việc, căn cứ phát sinh, người đề xuất/chuyển tiếp hoặc người liên quan gián tiếp).
     - **Không đưa thêm diễn biến trong thân văn bản khi tiêu đề đã đủ nội dung**; chỉ đọc và bổ sung từ thân văn bản/`Điều 1` khi tiêu đề gốc còn chung chung hoặc thiếu đối tượng chịu tác động trực tiếp.
@@ -153,6 +164,10 @@ Tiêu đề/trích yếu thường nằm chính giữa ngay dưới Quốc hiệ
   - Đối với **văn bản cuối cùng của file PDF**: nếu góc phải có 2 số trên–dưới thì ghi `trên-dưới`; nếu chỉ có 1 số `A` và PDF còn `k` trang ruột nối tiếp của văn bản cuối thì ghi `A-(A+k)`, còn nếu chỉ có 1 trang scan tờ đầu ở cuối PDF thì ghi số đơn `A`.
 + **Cảnh báo chống lỗi OCR & Quy tắc tô màu trực tiếp tại ô cột `F` (`Tờ số/ Trang số`):**
   - Tuyệt đối không lấy `Tờ số` từ text OCR tự động (OCR thường bỏ sót chữ viết tay sát mép phải hoặc đọc nhầm số). Bắt buộc đọc bằng mắt trên ảnh `montage-*.jpg` (và ảnh zoom khi cần).
+  - **Quy tắc phân biệt chữ số `7` viết tay kiểu chữ `γ` với số `8` (chống lỗi trùng `...8 → ...8` giả):**
+    - Nhiều văn thư đánh `Tờ số` viết tay chữ số **`7`** có nét móc cong ngược lên giống chữ **`γ`** (**đỉnh trên MỞ** như chữ `V`/`r`, không khép vòng; **bụng dưới khép kín hình giọt nước**), rất dễ bị đọc nhầm thành **`8`** (ví dụ `57→58`, `127→128`, `147→148`, `167→168`, `227→228`, `237→238`, `287→288`, `271→281`).
+    - Ngược lại, **số `8` thật** luôn có **hai vòng khép kín rõ ràng** giao cắt ở giữa thân (cả đầu trên lẫn bụng dưới đều khép vòng).
+    - **Bắt buộc đối chiếu đỉnh trên** và tiến độ trang trước/sau mỗi khi gặp cặp `...8 → ...8` liên tiếp hoặc nhảy `...6 → ...8` trước khi kết luận trùng tờ số trên bản gốc.
   - **Thể hiện trạng thái lỗi/nghi vấn bằng màu nền trực tiếp tại đúng ô `F<dòng>`:**
     - **Tô nền màu ĐỎ (`#FF0000` / `FFFF0000`) tại ô `F<dòng>` kèm ghi rõ lý do vào cột `Ghi chú` (`G`)** chỉ khi thực sự sai/khuyết:
       1. **Dòng đầu tiên (`F5` / `STT 1`) không bắt đầu từ tờ số `1`** (ví dụ bắt đầu từ `2`, `4`, `67`...).
@@ -172,10 +187,11 @@ Các thông tin đánh dấu viết tay thường nằm ở vùng đầu trang v
   - Bổ sung 1 cột nằm ngay bên cạnh bảng (cột `H`, sau cột `Ghi chú`) để ghi lại các đánh dấu hồ sơ kèm theo viết tay trên đầu trang — gồm cả dãy số lẫn tên giấy tờ đính kèm đi cùng nếu có (định dạng Text `@`, ví dụ: `1,2,3,4, giấy ủy quyền`, `1, 4, 8`, `2, 3, 8, 4`); dòng nào không có thì để trống `""`. **Riêng với hồ sơ Tư pháp - Hộ tịch:** nếu trên đầu trang có ghi kèm `BHYT` thì viết đầy đủ thành `Bảo Hiểm Y Tế` và ghép vào cột `H` (ví dụ: `2, 4, 5, Bảo Hiểm Y Tế` hoặc `Bảo Hiểm Y Tế`), **không** đưa `BHYT` sang cột `Ghi chú` (`G`).
   - **Tiêu đề cột `H` (`H4`):** bắt buộc dùng **`Hồ sơ kèm theo`** cho **hồ sơ Tư pháp - Hộ tịch**; với hồ sơ hành chính có mã số hồ sơ kèm theo thì dùng **`MSHSKT`** (nếu toàn bộ hồ sơ hành chính không có đánh dấu hồ sơ kèm theo thì giữ đúng **7 cột chuẩn `A` → `G`**). Không tạo cột `TSHSKT` tại bước này.
 + **Nội dung cột `Ghi chú` (Cột `G`):**
-  - **Mọi trường hợp mờ, khó đọc, viết tay/viết đè, bị dấu che, cắt mép, khuyết một phần hoặc nghi ngờ cần đối chiếu lại với PDF** (ở bất kỳ cột nào: `B`, `C`, `D`, `E`, `F`...) **KHÔNG tô màu vàng — BẮT BUỘC ghi chú rõ vào cột `Ghi chú`** (ví dụ: `Số, ký hiệu – chữ số cuối viết tay khó đọc`, `Ngày tháng văn bản – ngày viết tay mờ chưa đọc rõ`, `Tờ số – mờ/cắt mép cần đối chiếu PDF`, `Tên cá nhân viết tay khó đọc cần đối chiếu PDF`...) để người dùng đối chiếu trực tiếp với file PDF gốc.
+  - **Mọi trường hợp mờ, khó đọc, bị dấu che, cắt mép, tẩy xóa/viết đè không đọc chắc chắn 100% hoặc khuyết một phần cần đối chiếu lại với PDF** (ở bất kỳ cột nào: `B`, `C`, `D`, `E`, `F`...) **KHÔNG tô màu vàng — BẮT BUỘC ghi chú rõ vào cột `Ghi chú`** (ví dụ: `Số, ký hiệu – chữ số cuối viết tay khó đọc`, `Ngày tháng văn bản – ngày viết tay mờ chưa đọc rõ`, `Tờ số – mờ/cắt mép cần đối chiếu PDF`, `Tên cá nhân viết tay khó đọc cần đối chiếu PDF`...) để người dùng đối chiếu trực tiếp với file PDF gốc.
+  - **Lược bỏ các ghi chú không cần thiết / không quan trọng:** Chỉ giữ ghi chú thực sự quan trọng (lý do ô tô ĐỎ ở cột `B`/`C`/`F`, vị trí mờ/khuyết không đọc chắc chắn cần đối chiếu PDF, hoặc ghi chú nghiệp vụ quan trọng trên mặt giấy); **không** ghi các ghi chú thừa về hình thức hay chi tiết đã đọc rõ chắc chắn (như số có vết sửa đè nhưng đọc rõ, chữ viết tay bình thường, hay thông tin đã thể hiện đủ ở các cột khác).
   - **Mọi ô bị tô ĐỎ ở cột `B`, `C` hoặc `F` đều bắt buộc ghi rõ lý do ngắn gọn vào cột `Ghi chú` (`G`)** (ví dụ: `Số, ký hiệu không liên tục/nhảy số (381 -> 385)`, `Số, ký hiệu đi lùi/không theo thứ tự (...)`, `Trùng Số, ký hiệu (...)`, `Khuyết Số, ký hiệu`, `Ngày tháng lệch năm hồ sơ (...)`, `Tờ số bị trùng/chồng hoặc đi lùi (...)` — `build_excel_from_json.py` tự động bổ sung và nối bằng `; `).
-  - Cột `Ghi chú` cũng dùng để ghi các câu chữ viết tay thực tế trên mặt giấy ở góc trên bên trái không thuộc danh sách hồ sơ kèm theo (như `Không kèm hs đính kèm`, `Sinh đôi cấp 1 giấy sinh...`, `Đơn xin xác nhận`...) và các lưu ý nghiệp vụ như `Đăng ký lại`, `Quá hạn` / `Đăng ký quá hạn` *(đặt ở cột `Ghi chú` `G`, **không** đưa vào cột Trích yếu `D`)*.
-  - Nếu cùng 1 văn bản có nhiều ý ghi chú hợp lệ thì nối bằng dấu `; ` (ví dụ: `Đơn xin xác nhận; Đăng ký lại`); nếu không có ghi chú thì để trống `""`.
+  - Cột `Ghi chú` cũng dùng để ghi các câu chữ viết tay thực tế trên mặt giấy ở góc trên bên trái không thuộc danh sách hồ sơ kèm theo (như `Không kèm hs đính kèm`, `Sinh đôi cấp 1 giấy sinh...`, `Đơn xin xác nhận`...) và các lưu ý nghiệp vụ khác (riêng khai sinh `Đăng ký lại` / `Quá hạn` ghi trực tiếp vào cột Trích yếu `D` theo mẫu `Về việc đăng ký lại khai sinh cho ...` / `Về việc đăng ký quá hạn khai sinh cho ...`).
+  - Nếu cùng 1 văn bản có nhiều ý ghi chú hợp lệ thì nối bằng dấu `; ` (ví dụ: `Đơn xin xác nhận; Bản sao`); nếu không có ghi chú thì để trống `""`.
 
 #### 7. Không rõ thì để trống, không đoán — Áp dụng cho TẤT CẢ các cột (Nguyên tắc bắt buộc)
 + Nếu đã zoom kỹ ảnh gốc mà vẫn **không đọc chắc chắn 100%** bất kỳ thông tin nào ở **bất kỳ cột nào** (`Số, ký hiệu`, `Ngày tháng`, `Tên loại và trích yếu / Họ tên`, `Tác giả`, `Tờ số`, `Hồ sơ kèm theo`...) — do viết tay nguệch ngoạc, scan mờ/nhòe, bị dấu đè, mất nét hoặc cắt mép — thì **TUYỆT ĐỐI KHÔNG ĐƯỢC ĐOÁN**: **để trống ô đó** (hoặc chỉ để trống đúng phần không rõ) và **bắt buộc ghi chú rõ vào cột `Ghi chú` (`G`)** (nêu rõ cột/vị trí không rõ để người dùng tự rà soát lại PDF gốc).
@@ -197,7 +213,7 @@ Do đặc thù bộ file PDF scan gồm nhiều hồ sơ (đôi khi chỉ scan t
    - Bắt buộc chạy thêm `python tools/fast_pdf_prep.py <input.pdf> temp/<tên_hồ_sơ> --pages <danh_sách_trang>` để mở ảnh nguyên trang (`temp/<tên_hồ_sơ>/pages/page-XXX.jpg`) trong 4 trường hợp sau:
      1. Văn bản ghi **ngày tháng năm ở cuối trang** trước chữ ký (như Giấy khai sinh, Trích lục hộ tịch, Biên bản, Tờ khai, Hợp đồng...).
      2. **Quyết định** có tiêu đề chung chung cần đọc **`Điều 1` / `Điều 2`** để lấy tên cá nhân/hộ gia đình/tổ chức.
-     3. Công văn gửi đi cần đọc phần **`Kính gửi:`** hoặc danh sách 1–4 đơn vị/cá nhân nằm ở thân trang.
+     3. Công văn gửi đi / Giấy mời cần đọc phần **`Nội dung:`**, **`Kính gửi:`** hoặc danh sách 1–4 đơn vị/cá nhân liên quan nằm ở thân trang.
      4. Chữ số ngày tháng, số hiệu hoặc họ tên bị **con dấu đỏ đè lên, nét bút mờ/nhỏ hoặc tẩy xóa** cần phóng to kiểm tra từng nét.
 4. **Quy tắc xử lý trang/file scan nằm ngang hoặc bị ngược chiều (Bắt buộc):**
    - Trong tập hồ sơ thường có các trang **nằm ngang (xoay `90°`/`270°`) hoặc lộn ngược `180°`** (thường là bảng kê, danh sách, báo cáo tổng hợp bảng ngang hoặc văn bản scan sai chiều).

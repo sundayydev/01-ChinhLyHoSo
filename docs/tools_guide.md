@@ -36,7 +36,7 @@ python tools/check_progress.py --no-pages --json
 | Tham số | Ý nghĩa | Mặc định |
 |---|---|---|
 | `targets` | Đường dẫn thư mục gốc hoặc thư mục xã/phường cần quét | `HoSo-VietNam` |
-| `--workspace-root` | Thư mục gốc chứa `temp/` và `*_list.txt` | `.` |
+| `--workspace-root` | Thư mục gốc chứa `temp/` và `logs/*_list.txt` | `.` |
 | `--out <tiền_tố>` | Xuất đồng thời `<tiền_tố>.md` và `<tiền_tố>.xlsx` | Không xuất file |
 | `--summary-only` | Ẩn danh sách file đạt chuẩn (`XONG`), chỉ giữ phần cần xử lý | Tắt |
 | `--no-pages` | Bỏ qua bước mở PDF để đếm số trang (chạy nhanh hơn) | Đếm số trang |
@@ -55,7 +55,7 @@ python tools/check_progress.py --no-pages --json
 
 ## 2. Chuẩn hóa & kiểm tra file Excel đầu ra (`tools/format_output_excel.py`)
 
-Chuẩn hóa lại file `.xlsx` theo mẫu sheet `01-01` và quy tắc tương thích Google Sheets (`excel_googlesheet_rules.md`).
+Chuẩn hóa lại file `.xlsx` theo mẫu sheet `01-01` và quy tắc tương thích Google Sheets (`docs/excel_googlesheet_rules.md`).
 
 ```powershell
 # Kiểm tra lỗi định dạng 1 thư mục output (chỉ đọc, không sửa file)

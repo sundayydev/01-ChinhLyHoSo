@@ -1,14 +1,14 @@
-# QUY TẮC FILE LIST TỔNG `<dd_mm_yyyy>_<tên_máy>_list.txt` TẠI ROOT (CHIA XÃ/PHƯỜNG BÊN TRONG) – ĐỘC LẬP 100%
+# QUY TẮC FILE LIST TỔNG `<dd_mm_yyyy>_<tên_máy>_list.txt` TẠI `logs/` (CHIA XÃ/PHƯỜNG BÊN TRONG) – ĐỘC LẬP 100%
 
 **Tính độc lập tuyệt đối:** Tài liệu này tự thân 100% cho mọi việc liên quan đến file danh sách (`*_list.txt`) và báo cáo tổng hợp (`bao_cao_tong_hop.txt` / `.xlsx`). Tuyệt đối không đọc PDF, không ghi/sửa/format các file hồ sơ `.xlsx` trong `output/`.
 
 ---
 
-### PHẦN 1. TẠO & CẬP NHẬT `<dd_mm_yyyy>_<tên_máy>_list.txt` TẠI ROOT (`e:\cds\`)
+### PHẦN 1. TẠO & CẬP NHẬT `<dd_mm_yyyy>_<tên_máy>_list.txt` TẠI `logs/`
 
 1. **Vị trí & Tên file bắt buộc:**
-   - **Vị trí lưu:** Đặt **duy nhất tại thư mục gốc (`e:\cds\`)**, **KHÔNG** tạo file `list.txt` hay `*_list.txt` bên trong từng thư mục `output/` của xã/phường nữa.
-   - **Tên file chuẩn:** **`<dd_mm_yyyy>_<tên_máy>_list.txt`** (`UTF-8`, `snake_case`), trong đó `<dd_mm_yyyy>` là ngày chạy hiện tại (`29_11_2026`), `<tên_máy>` lấy từ `COMPUTERNAME` / `socket.gethostname()` (VD: `e:\cds\29_11_2026_alice_list.txt`).
+   - **Vị trí lưu:** Đặt **duy nhất tại thư mục `logs/`**, **KHÔNG** tạo file `list.txt` hay `*_list.txt` bên trong từng thư mục `output/` của xã/phường nữa.
+   - **Tên file chuẩn:** **`<dd_mm_yyyy>_<tên_máy>_list.txt`** (`UTF-8`, `snake_case`), trong đó `<dd_mm_yyyy>` là ngày chạy hiện tại (`29_11_2026`), `<tên_máy>` lấy từ `COMPUTERNAME` / `socket.gethostname()` (VD: `logs/29_11_2026_alice_list.txt`).
    - **Chia Xã/Phường bên trong file:** Tự lấy tên xã/phường từ thư mục cha của `output/` (`an_hoa`, `tan_bien`, `loc_thien`...), gom thành từng mục `### Xã/Phường: <tên_xã_phường>`, có `Cộng xã/phường:` riêng và dòng `Tổng:` toàn file ở cuối:
      ```text
      ### Xã/Phường: an_hoa
@@ -176,7 +176,8 @@ def update_output_list_txt(
 ) -> tuple[str, float | None]:
     out_abs = os.path.abspath(output_dir)
     root_abs = os.path.abspath(root_dir)
-    os.makedirs(root_abs, exist_ok=True)
+    logs_dir = os.path.join(root_abs, "logs")
+    os.makedirs(logs_dir, exist_ok=True)
     os.makedirs(temp_root, exist_ok=True)
 
     now_dt = datetime.now()
@@ -188,7 +189,7 @@ def update_output_list_txt(
 
     today_slug = now_dt.strftime("%d_%m_%Y")
     comm_slug = _infer_commune(out_abs, commune_name)
-    list_path = os.path.join(root_abs, resolve_root_list_filename(today_slug, machine_name))
+    list_path = os.path.join(logs_dir, resolve_root_list_filename(today_slug, machine_name))
     upd_stem = os.path.splitext(os.path.basename(updated_file))[0] if updated_file else None
 
     lhash = hashlib.md5(list_path.lower().encode("utf-8")).hexdigest()[:12]
@@ -210,15 +211,18 @@ def update_output_list_txt(
             # 1. Thu thập cặp (xã/phường, hồ sơ) đã chốt ở ngày trước để tránh đếm trùng
             prior_pairs: set[tuple[str, str]] = set()
             other_dated: list[str] = []
-            for f in sorted(os.listdir(root_abs), key=_nkey):
-                fl, fp = f.lower(), os.path.join(root_abs, f)
-                if not os.path.isfile(fp) or os.path.abspath(fp) == os.path.abspath(list_path):
+            for scan_dir in (logs_dir, root_abs):
+                if not os.path.isdir(scan_dir):
                     continue
-                if fl.endswith("_list.txt") and fl != "tong_list.txt" and DATE_RE.match(os.path.splitext(fl)[0]):
-                    other_dated.append(fp)
-                    for sc, sdata in _read_root_sections(fp).items():
-                        for st in sdata["order"]:
-                            prior_pairs.add((sc, st))
+                for f in sorted(os.listdir(scan_dir), key=_nkey):
+                    fl, fp = f.lower(), os.path.join(scan_dir, f)
+                    if not os.path.isfile(fp) or os.path.abspath(fp) == os.path.abspath(list_path):
+                        continue
+                    if fl.endswith("_list.txt") and fl != "tong_list.txt" and DATE_RE.match(os.path.splitext(fl)[0]):
+                        other_dated.append(fp)
+                        for sc, sdata in _read_root_sections(fp).items():
+                            for st in sdata["order"]:
+                                prior_pairs.add((sc, st))
 
             # 2. Đọc file root hôm nay (giữ nguyên các xã/phường khác)
             sections = _read_root_sections(list_path)

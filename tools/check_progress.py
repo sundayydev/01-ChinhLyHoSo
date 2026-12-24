@@ -118,14 +118,25 @@ class RecordStatus:
 
 
 def load_root_list_logs(workspace_root: Path) -> dict[str, list[ListLogEntry]]:
-    """Index all *_list.txt files at workspace_root by document stem."""
+    """Index all *_list.txt files in workspace_root/logs (and workspace_root) by document stem."""
     index: dict[str, list[ListLogEntry]] = {}
     if not workspace_root.is_dir():
         return index
 
-    for path in sorted(workspace_root.iterdir(), key=lambda p: natural_key(p.name)):
-        if not path.is_file():
-            continue
+    seen_names: set[str] = set()
+    search_dirs = [d for d in (workspace_root / "logs", workspace_root) if d.is_dir()]
+    candidates: list[Path] = []
+    for d in search_dirs:
+        for path in sorted(d.iterdir(), key=lambda p: natural_key(p.name)):
+            if not path.is_file():
+                continue
+            if path.name.lower() in seen_names:
+                continue
+            if DATE_LIST_RE.match(path.name):
+                seen_names.add(path.name.lower())
+                candidates.append(path)
+
+    for path in sorted(candidates, key=lambda p: natural_key(p.name)):
         m_file = DATE_LIST_RE.match(path.name)
         if not m_file:
             continue
@@ -684,7 +695,7 @@ def main() -> None:
         "--workspace-root",
         type=Path,
         default=Path("."),
-        help="Thư mục gốc workspace chứa temp/ và *_list.txt (mặc định: .)",
+        help="Thư mục gốc workspace chứa temp/ và logs/*_list.txt (mặc định: .)",
     )
     parser.add_argument(
         "--out",

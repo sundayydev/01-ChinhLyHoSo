@@ -23,12 +23,12 @@
 
 ## 1. Số, ký hiệu văn bản (Cột `B`)
 
-### [ ] GP-001 | Hậu tố chữ cái viết tay kiểu số mũ (`125A`, `222A/B/C/D`) & số sửa đè (`206` đè `205`)
+### [x] GP-001 | Hậu tố chữ cái viết tay kiểu số mũ (`125A`, `222A/B/C/D`) & số sửa đè (`206` đè `205`) *(Đã cập nhật vào `guide.md`)*
 - **Nguồn phát hiện:** `Xã An Hòa` — `7-33.pdf` (tr.27, 86, 89), `9-41.pdf` (tr.4, 10, 28, 48, 63, 66–69, 74, 78, 79, 84, 85)
 - **Tình huống thực tế:** Văn bản có số hiệu đóng dấu/in máy rồi viết tay thêm chữ cái nhỏ phía trên bên phải (`125^A`, `184^A`, `186^A`, `222^A..D`, `228^A`, `232^A/B`), hoặc viết tay sửa đè chữ số cuối (`206` đè lên `205` ở `9-41.pdf` tr.48).
 - **Vấn đề / Rủi ro nếu chưa có rule:** OCR gần như luôn bỏ sót chữ cái viết tay nhỏ phía trên, dẫn đến nhận nhầm thành trùng số với văn bản gốc (`125`, `184`, `186`, `222`, `228`, `232`) hoặc đọc sai số bị sửa đè.
-- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 1):**
-  > Khi số hiệu có chữ cái viết tay nhỏ/số mũ ở phía trên bên phải (ví dụ `222^A/QĐ-UBND`, `184^A/BC-UBND`), bắt buộc soi ảnh zoom giữ nguyên thành chuỗi liền không dấu mũ (`222A/QĐ-UBND`, `184A/BC-UBND`), không bỏ qua và không đánh dấu nhầm là trùng số. Nếu số có vết sửa đè rõ ràng (ví dụ `206` viết đè lên `205`), lấy số sau khi sửa và ghi nhận vào `Ghi chú` (`Số 206 có vết sửa đè trên 205`).
+- **Đã cập nhật vào `guide.md` (Phần 1 – Mục 1 & Mục 6):**
+  > Khi số hiệu có chữ cái viết tay nhỏ/số mũ ở phía trên bên phải (ví dụ `222^A/QĐ-UBND`, `184^A/BC-UBND`), bắt buộc soi ảnh zoom và giữ nguyên thành chuỗi liền không dấu mũ (`222A/QĐ-UBND`, `184A/BC-UBND`), không bỏ qua và không đánh dấu nhầm là trùng số. Nếu số có vết sửa đè rõ ràng (ví dụ `206` viết đè rõ lên `205`), lấy số sau khi sửa và không cần ghi vào `Ghi chú` (chỉ để trống và ghi chú khi viết đè/tẩy xóa mờ không đọc chắc chắn 100%); đồng thời lược bỏ các ghi chú không cần thiết/không quan trọng ở cột `G`.
 
 ---
 
@@ -227,7 +227,7 @@
   > Khi phát hiện 2 văn bản liên tiếp có dấu hiệu trùng số nguyên (đặc biệt trên dòng chấm điền tay), bắt buộc zoom vùng `Số, ký hiệu` để kiểm tra ký tự phụ viết mũ/viết nhỏ (`A`, `B`, `a`, `b`) ngay trước dấu `/`.
 
 ### [ ] GP-022 | Dãy số văn bản đi dùng chung giữa nhiều hậu tố khác nhau & lỗi in khuyết loại VB (`187/-UBND`)
-- **Nguồn phát hiện:** `Phường Quyết Thắng` — `22-127_1.pdf` (`104/UBND -> 106/CV-UBND`), `22-130_2.pdf` (`175/QĐ-XPVPHC -> 176/QĐ-TTTV -> 177/QĐ-XPVPHC`), `22-131_2.pdf` (tr.3 in khuyết loại `187/-UBND` trước `188/BC-UBND`)
+- **Nguồn phát hiện:** `Phường Quyết Thắng` — `22-127_1.pdf` (`104/UBND -> 106/CV-UBND`), `22-130_2.pdf` (`175/QĐ-XPVPHC -> 176/QĐ-TTTV -> 177/QĐ-XPVPHC`), `22-131_2.pdf` (tr.3 in khuyết loại `187/-UBND` trước `188/BC-UBND`); `Phường Long Bình` — `3-16.pdf`, `3-17.pdf` (`BC.UBND` và `BC-UBND` xen kẽ trong 1 dãy số: báo nhầm `87 -> 91`, bỏ sót trùng `87/BC.UBND` ↔ `87/BC-UBND`)
 - **Tình huống thực tế:** Nhiều tập hồ sơ dùng chung 1 dãy số đi cho các ký hiệu `/UBND` và `/CV-UBND` (hoặc `/QĐ-XPVPHC` và `/QĐ-TTTV`), hoặc bản gốc gõ thiếu phần loại văn bản sau dấu `/` (`187/-UBND`). Hiện `tools/build_excel_from_json.py` tách chuỗi kiểm tra theo từng hậu tố nên báo nhảy số nhầm cho các dòng hợp lệ kế tiếp và chưa tự tô đỏ lỗi khuyết loại `187/-UBND`.
 - **Vấn đề / Rủi ro nếu chưa có rule:** Gắn cờ đỏ oan ở cột `B` cho các văn bản đánh số liên tiếp hợp lệ khác hậu tố, hoặc bỏ sót lỗi khuyết loại ở `187/-UBND`.
 - **Đề xuất cập nhật `tools/build_excel_from_json.py` / `guide.md`:**
@@ -280,26 +280,172 @@
   > Chuẩn hóa các ký tự gạch chéo lặp (`//` → `/`) trong `Số, ký hiệu` và xem hậu tố năm 2 chữ số `/YY` (như `/12`) cùng mạch liên tục với `/YYYY` (`/2012`) trong cùng tập hồ sơ năm `20YY`.
 
 ### [ ] GP-029 | Tập `Tờ khai cấp bản sao trích lục hộ tịch` viết tay (quy ước `Số, ký hiệu`, `Ngày tháng`)
-- **Nguồn phát hiện:** `Xã Hố Nai 3` — `132-608.pdf` (`2016`), `132-609.pdf` (`2016`), `132-610.pdf` (`2017`), `132-611.pdf` (`2018`)
+- **Nguồn phát hiện:** `Xã Hố Nai 3` — `132-608.pdf` (`2016`), `132-609.pdf` (`2016`), `132-610.pdf` (`2017`), `132-611.pdf` (`2018`), `133-612.pdf` (`2019`), `133-613.pdf`, `133-614.pdf` (`2020`)
 - **Tình huống thực tế:** Các tập `Tờ khai cấp bản sao trích lục hộ tịch` của công dân có số thụ lý viết tay góc trên phải ngay phía trên `Tờ số` (xen lẫn `/2016`, `/16`, số nguyên thuần), có ngày `Làm tại ... ngày ...` ở cuối tờ khai (đôi khi kèm ngày nhận khác ở góc trên phải), và gửi/nộp tại cơ quan đăng ký hộ tịch (`UBND xã/phường ...`).
 - **Vấn đề / Rủi ro nếu chưa có rule:** Nếu worker không thống nhất sẽ lấy nhầm ngày nhận góc trên phải, để trống `Số, ký hiệu`, hoặc điền nhầm tên cá nhân `Người yêu cầu` vào cột `Tác giả`.
 - **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 1, 2, 3):**
   > Với tập `Tờ khai cấp bản sao trích lục hộ tịch`: lấy số thụ lý viết tay góc trên phải vào `Số, ký hiệu`; ưu tiên ngày `Làm tại ...` cuối tờ khai làm `Ngày tháng` (ghi chú ngày khác ở góc phải nếu lệch); cột `Trích yếu` dùng `Tờ khai cấp bản sao trích lục hộ tịch [hoặc khai sinh/kết hôn] cho <Họ và tên người được cấp>`; cột `Tác giả` theo quy tắc chung ở Mục 4 (**không** ghi tên người — lấy cơ quan tiếp nhận/đăng ký/xác nhận trên giấy như `UBND xã ...`, `UBND phường ...`; nếu không ghi tên cơ quan thì để trống + ghi chú).
+  > Bổ sung từ `133-612`–`133-614`: cột `Trích yếu` theo `guide.md` hiện hành (`Về việc cấp bản sao trích lục hộ tịch cho <Họ và tên>`); trống `Kính gửi` nhưng có mục `Đã đăng ký tại` → lấy cơ quan ở mục đó + ghi chú; `Kính gửi` ghi `Công an xã ...` → ghi đúng `Công an xã ...` + ghi chú; chỉ ghi tháng/năm, trống ngày → để trống `Ngày tháng` + ghi chú.
 
 ### [ ] GP-030 | Tập `Tờ khai đăng ký kết hôn` (`Mẫu TP/HT-1999-B.1`) chỉ scan mặt trước
 - **Nguồn phát hiện:** `Xã Hố Nai 3` — `140-639.pdf` (`1999`), `140-642.pdf` (`2000`), `140-643.pdf` (`2000`)
 - **Tình huống thực tế:** Các tập `Tờ khai đăng ký kết hôn` theo `Mẫu TP/HT-1999-B.1` phần lớn chỉ được scan mặt trước (thông tin Bên nam / Bên nữ), phần xác nhận và ngày tháng nằm ở mặt sau không có trong PDF (chỉ một số rất ít trang có dòng xác nhận ở cuối mặt trước).
 - **Vấn đề / Rủi ro nếu chưa có rule:** Dễ suy đoán ngày theo dòng bên cạnh hoặc điền nhầm tên cá nhân (`<Họ tên chồng> và <Họ tên vợ>`) vào cột `Tác giả`.
 - **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 2, 4):**
-  > Với `Tờ khai đăng ký kết hôn` chỉ scan mặt trước (khuyết phần xác nhận mặt sau): để trống cột `Ngày tháng` (tô đỏ ô `C` + ghi chú chỉ scan mặt trước); cột `Tác giả` **không** ghi tên cá nhân — lấy cơ quan/đơn vị xác nhận hoặc `Kính gửi` trên giấy (VD `UBND xã ...`), nếu mặt trước hoàn toàn không có tên cơ quan/đơn vị thì để trống + ghi chú chỉ scan mặt trước.
+  > Với `Tờ khai đăng ký kết hôn` chỉ scan mặt trước (khuyết phần xác nhận mặt sau): để trống cột `Ngày tháng` (tô đỏ ô `C` + ghi chú chỉ scan mặt trước); cột `Tác giả` **không** ghi tên cá nhân — lấy cơ quan/đơn vị xác nhận hoặc `Kính gửi` trên giấy (VD `UBND xã ...`), nếu mặt trước hoàn toàn không có tên cơ quan/đơn vị thì để trống + ghi chú chỉ scan mặt trước; cột `Trích yếu` (`D`) chuẩn hóa `Tờ khai đăng ký kết hôn ...` → `Về việc đăng ký kết hôn giữa <Họ và tên chồng> và <Họ và tên vợ>` (*đã cập nhật vào `guide.md`, `AGENTS.md` & `SKILL.md`*).
 
 ### [ ] GP-031 | Tập `Tờ khai đăng ký khai sinh` / `Tờ khai đăng ký lại khai sinh` viết tay (`Số, ký hiệu` cuối tờ, `Ngày tháng` ở `Làm tại...`)
 - **Nguồn phát hiện:** `Phường An Bình` — `112-429.pdf`, `113-431.pdf`, `113-432.pdf`, `113-433.pdf`, `114-434.pdf`, `114-435.pdf`, `114-436.pdf`, `114-437.pdf` (2017)
 - **Tình huống thực tế:** Các tập lưu chủ yếu gồm `Tờ khai đăng ký khai sinh` / `Tờ khai đăng ký lại khai sinh` viết tay của công dân (đôi khi xen lẫn `Giấy khai sinh` in máy của UBND phường). Trên mẫu `Tờ khai`, số thụ lý/đăng ký được cán bộ viết tay (thường khoanh tròn) ở khoảng trống cuối trang gần ô `ĐÃ ĐỐI CHIẾU HỒ SƠ BẢN CHÍNH` hoặc bên lề dưới (có thể xen `/2017`, `/02`); dòng ngày đăng ký là `Làm tại ... ngày ... tháng ... năm ...` ở cuối tờ khai (khác với ngày sinh của trẻ ở giữa tờ và ngày giờ hẹn trả kết quả viết tay ở góc trên trái như `9g ngày 13/7/2017`); cơ quan thụ lý/tiếp nhận ghi ở dòng `Kính gửi: UBND phường/xã ...` hoặc con dấu.
-- **Vấn đề / Rủi ro nếu chưa có rule:** Nếu không có quy ước riêng cho tập `Tờ khai đăng ký khai sinh`, worker dễ bỏ trống `Số, ký hiệu`, điền nhầm tên cá nhân `Người yêu cầu` làm `Tác giả`, rút gọn tiêu đề thành `Về việc đăng ký khai sinh...` giống `Giấy khai sinh`, hoặc lấy nhầm ngày hẹn góc trên trái / ngày sinh của trẻ làm `Ngày tháng văn bản`.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Nếu không có quy ước riêng cho tập `Tờ khai đăng ký khai sinh`, worker dễ bỏ trống `Số, ký hiệu`, điền nhầm tên cá nhân `Người yêu cầu` làm `Tác giả`, giữ nguyên tiền tố `Tờ khai đăng ký khai sinh...` thay vì chuẩn hóa về `Về việc đăng ký khai sinh...`, hoặc lấy nhầm ngày hẹn góc trên trái / ngày sinh của trẻ làm `Ngày tháng văn bản`.
 - **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 1, 2, 3, 4):**
   > Với `Tờ khai đăng ký [lại] khai sinh`:
   > - **`Số, ký hiệu văn bản` (`B`):** Lấy số đăng ký viết tay ở cuối/lề tờ khai (giữ nguyên hậu tố như `/2017`, `/02` nếu có; để trống nếu không ghi).
   > - **`Ngày tháng văn bản` (`C`):** Lấy ngày ở dòng `Làm tại ..., ngày ... tháng ... năm ...` cuối tờ khai (không lấy ngày sinh của trẻ và không lấy giờ/ngày hẹn ở góc trên trái).
-  > - **`Tên loại và trích yếu` (`D`):** Giữ đầy đủ `Tờ khai đăng ký khai sinh cho <Họ và tên trẻ>` hoặc `Tờ khai đăng ký lại khai sinh cho <Họ và tên trẻ>` (Title Case; ghi `Đăng ký lại` vào `Ghi chú`); chỉ dùng `Về việc đăng ký khai sinh cho <Họ và tên>` khi trang đó là `Giấy khai sinh`.
+  > - **`Tên loại và trích yếu` (`D`):** Chuẩn hóa theo 3 mẫu (Title Case — *đã cập nhật vào `guide.md`, `AGENTS.md` & `SKILL.md`*): thường → `Về việc đăng ký khai sinh cho <Họ và tên trẻ>`; đăng ký lại → `Về việc đăng ký lại khai sinh cho <Họ và tên trẻ>`; quá hạn → `Về việc đăng ký quá hạn khai sinh cho <Họ và tên trẻ>` (không thêm chữ `giấy`).
   > - **`Tác giả văn bản` (`E`):** **Không** ghi tên cá nhân `Người yêu cầu`; luôn ghi cơ quan/đơn vị thụ lý, `Kính gửi`, đăng ký hoặc đóng dấu trên văn bản (VD `UBND phường ...`, `UBND xã ...`; để trống + ghi chú nếu không thấy tên cơ quan nào trên giấy).
+
+
+### [ ] GP-032 | PDF chỉ chứa 1 trang bìa hồ sơ `Sổ đăng ký văn bản đi` (chưa scan nội dung sổ) & bản scan lặp cùng Quyết định
+- **Nguồn phát hiện:** `Phường Long Bình` — `24-91.pdf` (tr.1), `24-92.pdf` (tr.1), `17-65-1.pdf` (tr.48–49); `Hố Nai 3` — `79-390.pdf` (tr.26–27), `91-433.pdf` (tr.17–18)
+- **Tình huống thực tế:**
+  1. `24-91.pdf` và `24-92.pdf` chỉ có đúng 1 trang bìa hồ sơ `HỒ SƠ — Sổ đăng ký văn bản đi ...` (ghi khoảng ngày `Từ ngày ... đến ngày ...` và số tờ viết tay mờ), chưa scan nội dung sổ bên trong và không có số hiệu/tờ số viết tay góc trên phải.
+  2. `17-65-1.pdf` tr.49 là bản scan lặp nguyên văn tr.48 (`740/QĐ-UBND` ngày `17/10/2012`), bị xoay 90°.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Dễ ghi nhầm tổng số tờ viết tay trên bìa thành khoảng `Tờ số` (`1-13`) dù PDF không có ruột sổ, hoặc bỏ sót ghi chú bản scan lặp gây hiểu nhầm lỗi trùng số văn bản.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 1, 5, 6):**
+  > Với PDF chỉ có 1 trang bìa hồ sơ (không có ruột sổ), để trống `Số, ký hiệu` và `Tờ số` (không suy diễn `1-N` từ bìa nếu chưa scan ruột), ghi năm ở cột `C`, trích yếu giữ tên sổ + khoảng ngày trên bìa, và ghi rõ `File PDF chỉ có 1 trang bìa hồ sơ (không có nội dung sổ)` trong `Ghi chú` + báo cáo `BAO-CAO-RA-SOAT.md` mức `Cao`. Với bản scan lặp của cùng 1 văn bản trong cùng tập PDF, vẫn giữ dòng hoặc đối chiếu rõ và ghi chú `Bản scan lặp của trang <X> (cùng số hiệu/ngày)` ở cột `Ghi chú`.
+
+### [x] GP-033 | Phân biệt chữ số `7` viết tay kiểu chữ `γ` (đỉnh mở, bụng dưới kín) dễ nhầm thành số `8` *(Đã thêm vào `guide.md`, `AGENTS.md` & `SKILL.md`)*
+- **Nguồn phát hiện:** `Phường Long Bình` — `13-51-2.pdf` (tr.8, 87, 95), `13-51-3.pdf` (tr.21–22), `25-97-1.pdf` (tr.16, 26, 46, 56, 86, 118), `17-65-3.pdf` (tr.30–32) và 12 file khác trong `Long Bình/output/` (tổng `27` cặp trùng `...8 → ...8` giả).
+- **Tình huống thực tế:** Văn thư đánh `Tờ số` góc trên phải viết chữ số **`7`** theo dạng móc cong ngược lên giống chữ **`γ`** (alpha/gamma viết tay):
+  - **Số `7`:** **đỉnh trên MỞ** (hai nhánh tách chữ V/U nhỏ, không khép kín), **phần dưới khép thành 1 vòng/bụng nhỏ hình giọt nước**. Vì bụng dưới kín nên nhìn lướt trên montage rất dễ đọc nhầm thành `8` (`57→58`, `127→128`, `147→148`, `167→168`, `227→228`, `237→238`, `287→288`, `271→281`).
+  - **Số `8`:** có **hai vòng kín rõ ràng** giao cắt ở giữa thân (cả đầu trên lẫn bụng dưới đều khép vòng).
+- **Vấn đề / Rủi ro nếu chưa có rule:** Hầu hết các đợt trích xuất (cả worker lẫn soi nhanh) đều đọc nhầm `...7` thành `...8`, gây ra hàng loạt lỗi trùng tờ số giả `...8 → ...8` và tô đỏ oan cột `F`.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 5) & `SKILL.md` (`fast-extract`):**
+  > Khi đọc `Tờ số` viết tay (nhất là chuỗi có chữ số `7` ở hàng đơn vị hoặc hàng chục như `...7`, `...71–...73`), bắt buộc kiểm tra **đỉnh trên**: nếu đỉnh trên mở hình chữ `γ` và chỉ khép 1 bụng nhỏ phía dưới thì đó là **số `7`**, KHÔNG phải `8`. Bất cứ khi nào gặp cặp `...8 → ...8` liên tiếp (hoặc `...6 → ...8`), ưu tiên nghi ngờ `...7` bị đọc nhầm thành `...8` và zoom trực tiếp đỉnh chữ số để xác nhận.
+
+### [ ] GP-034 | `Tờ khai đăng ký [lại] khai sinh` có 2 ngày (dưới `Số` và ở `Làm tại`) & bỏ trống tên người được khai sinh
+- **Nguồn phát hiện:** `Long Hưng PB/input-new` — `202.pdf` (hầu hết các trang), `201.pdf` tr.26, 37, `204.pdf` tr.1, 3, `210.pdf` tr.12, 17–19, 21, 28, 29, 32, 36, 37. `Hố Nai 3/input-new` — `79-387.pdf` (đa số trang), `76-373.pdf`, `76-375.pdf`, `76-376.pdf`, `79-388.pdf`–`79-390.pdf`, `91-432.pdf`, `91-433.pdf`.
+- **Tình huống thực tế:** Cán bộ ghi thêm ngày đăng ký ngay dưới `Số` ở góc trên, lệch với ngày công dân ký ở dòng `Làm tại` (có tờ lệch cả năm: ký `21/10/2020`, dưới Số `15/4/2021`). Một số tờ bỏ trống dòng họ tên người được khai sinh nhưng ghi `tự khai`.
+- **Vấn đề / Rủi ro nếu chưa có rule:** `GP-031` chỉ nêu ngày `Làm tại`, nên cùng một tập có thể bị ghi theo 2 cách; lấy ngày ký sẽ làm ngày lệch năm hồ sơ và đi lùi so với số.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 2, 3):**
+  > Nếu dưới `Số` có ghi ngày thì cột `C` lấy ngày này và ghi chú `Ngày ký tờ khai ...; ngày dưới Số ... là ...`; không có thì lấy ngày `Làm tại`. Nếu trống tên người được khai sinh mà quan hệ ghi `tự khai`/chính mình thì lấy tên người yêu cầu và ghi chú rõ.
+
+### [ ] GP-035 | `Tờ khai đăng ký lại kết hôn` chưa có mẫu trích yếu
+- **Nguồn phát hiện:** `Long Hưng PB/input-new` — `299.pdf` tr.52, `300.pdf` tr.33.
+- **Tình huống thực tế:** Tập kết hôn có xen tờ khai `Đăng ký lại kết hôn`; `guide.md` mới có mẫu `Về việc đăng ký kết hôn giữa ...`.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Dễ ghi mất chữ `lại`, sai bản chất thủ tục.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – trích yếu kết hôn):**
+  > Tờ khai đăng ký lại kết hôn → `Về việc đăng ký lại kết hôn giữa <Họ và tên chồng> và <Họ và tên vợ>` (VD `Về việc đăng ký lại kết hôn giữa Trần Đức Hạnh và Đỗ Thị Đảm`).
+
+### [ ] GP-036 | `Giấy làm chứng về việc tử` chưa có mẫu trích yếu và tác giả
+- **Nguồn phát hiện:** `Long Hưng PB/input-new` — `257.pdf` tr.3–19, 23, 24; `259.pdf`.
+- **Tình huống thực tế:** Tập khai tử lưu `Giấy làm chứng về việc tử` thay cho tờ khai; giấy do người làm chứng viết, UBND xã xác nhận ở cuối, có giấy chưa xác nhận.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Dễ bị ghi nhầm thành `Về việc đăng ký khai tử ...` hoặc lấy tên người làm chứng làm tác giả.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – trích yếu khai tử):**
+  > `Giấy làm chứng về việc tử của <ông/bà Họ và tên người chết>` (VD `Giấy làm chứng về việc tử của bà Nguyễn Thị Bích`). Tác giả ghi UBND xã xác nhận; phần xác nhận để trống thì để trống cột `E` và ghi chú.
+
+### [ ] GP-037 | Ghi lẫn `13` và `13/2015` (hoặc `64/01` và `65`) trong cùng một tập làm báo nhảy số oan
+- **Nguồn phát hiện:** `Long Hưng PB/input-new` — `273.pdf`, `274.pdf`, `283.pdf`, `284.pdf`, `285.pdf`, `287.pdf`, `288.pdf`; các file đã xuất trước `201`, `257`, `259`, `271`, `272`, `278`, `280`, `281` cũng có ô bị ảnh hưởng. `Hố Nai 3/input-new` — `76-373`, `76-374`, `76-375`, `76-376`, `79-387`–`79-390`, `91-432`, `91-433` (lẫn `/16` và `/2016`, `/17` và `/2017`; vừa báo oan `258 -> 260`, vừa sót `692 -> 695`).
+- **Tình huống thực tế:** Cùng một sổ nhưng tờ ghi `12`, tờ sau ghi `13/2015`. `tools/build_excel_from_json.py` tách thành hai dãy theo phần đuôi nên ghi `nhảy số (7 -> 13)` dù số liền trước là `12`.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Tô đỏ và ghi chú sai ở cột `B`; đồng thời bỏ sót chỗ nhảy số thật giữa hai kiểu ghi.
+- **Đề xuất nội dung thêm vào `guide.md` & công cụ:**
+  > Với hồ sơ hộ tịch, đuôi `/01` hoặc `/<năm>` không tạo dãy số riêng: `12` → `13/2015` là liên tục, `12` → `15/2015` là nhảy số.
+
+### [ ] GP-038 | Tờ khai kết hôn mẫu 2016 trở đi ghi `Bên nữ` trước `Bên nam`
+- **Nguồn phát hiện:** `Long Hưng PB/input-new` — `285.pdf`–`289.pdf`.
+- **Tình huống thực tế:** Mẫu cũ ghi cột `Bên nam` trước, mẫu mới ghi `Bên nữ` trước.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Đọc theo thứ tự cột sẽ đảo chồng và vợ trong trích yếu.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – trích yếu kết hôn):**
+  > Luôn đọc tiêu đề cột rồi mới ghép tên: chồng (`Bên nam`) trước, vợ (`Bên nữ`) sau, bất kể thứ tự cột trên giấy.
+
+### [ ] GP-039 | `Tờ khai đăng ký việc thay đổi, cải chính, bổ sung hộ tịch` chưa có quy tắc `Số` và trích yếu
+- **Nguồn phát hiện:** `Long Hưng PB/input-new` — `237.pdf`–`243.pdf`.
+- **Tình huống thực tế:** Tờ khai không có ô `Số`; một số tờ có số thứ tự ghi tay ở góc trên phải (VD `06`, `05`), số còn lại để trống.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Dễ nhầm số thứ tự với `Tờ số`, hoặc mỗi file ghi trích yếu một kiểu.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 2 và trích yếu):**
+  > Lấy số thứ tự ghi tay (nếu có) làm `Số, ký hiệu`, không có thì để trống và ghi chú. Trích yếu: `<Tên tờ khai in trên giấy> cho <Họ và tên người được cải chính>`.
+
+### [ ] GP-040 | `Giấy khai đăng ký kết hôn` (`Mẫu TP/HT 5`, 1983–1992) có số viết tay ở góc, trống một bên hoặc trống `Kính gửi`
+- **Nguồn phát hiện:** `Hố Nai 3/input-new` — `137-626`–`137-630`.
+- **Tình huống thực tế:** Phần lớn tờ khai không có số; một số tờ ghi tay ở góc `248/08 03/01/91` hoặc `72/11-92`. Có tờ chỉ khai bên nam hoặc bên nữ, có tờ trống `Kính gửi`, có tờ gửi UBND nơi khác.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Bỏ sót số ở góc, đoán tên bên còn thiếu, hoặc tự điền UBND xã Hố Nai 3 cho mọi dòng.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – trích yếu kết hôn):**
+  > Số ở góc (`248/08`, `72/11-92`) → `Số, ký hiệu`; nếu kèm ngày thì lấy ngày đó và ghi chú ngày ký tờ khai. Trống một bên → `Về việc đăng ký kết hôn cho <Họ và tên người có khai>` + ghi chú bên bỏ trống. Tác giả theo đúng cơ quan ở `Kính gửi`; trống thì để trống cột `E` + ghi chú.
+
+### [ ] GP-041 | `Bản tường trình về việc đăng ký kết hôn` đứng thay tờ khai trong tập `Tờ khai đăng ký kết hôn`
+- **Nguồn phát hiện:** `Hố Nai 3/input-new` — `147-671.pdf` trang 28.
+- **Tình huống thực tế:** Một hồ sơ trong tập không có tờ khai ở đầu mà là bản tường trình đánh máy của hai vợ chồng, vẫn có số ở góc (`87/2004`) và `Tờ số` riêng.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Dễ ghi nhầm thành tờ khai hoặc bỏ sót dòng.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – trích yếu kết hôn):**
+  > Giữ tên loại trên giấy: `Bản tường trình về việc đăng ký kết hôn giữa <Họ và tên chồng> và <Họ và tên vợ>`; `Số`, `Tờ số`, tác giả lấy như tờ khai.
+
+### [ ] GP-042 | `Giấy xác nhận tình trạng hôn nhân` / `Tờ khai cấp giấy xác nhận...` đứng thay tờ khai trong tập `Tờ khai đăng ký kết hôn`
+- **Nguồn phát hiện:** `Hố Nai 3/input-new` — `158-717.pdf` trang 11, `164-741.pdf` trang 9, `164-743.pdf` trang 17.
+- **Tình huống thực tế:** Tờ đầu của một số hồ sơ là giấy xác nhận do UBND cấp (có số riêng như `199/UBND-XN`, đôi khi kèm số ghi tay ở góc phải) hoặc tờ khai xin cấp giấy đó, không phải tờ khai kết hôn.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Các file cũ đang ghi mỗi nơi một kiểu (`cho` / `của`; lấy số in hoặc số ghi tay).
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – trích yếu kết hôn):**
+  > Trích yếu: `Giấy xác nhận tình trạng hôn nhân cho <Họ và tên>` hoặc `Tờ khai cấp giấy xác nhận tình trạng hôn nhân cho <Họ và tên>`. `Số, ký hiệu` lấy số in trên giấy; số ghi tay ở góc phải đưa vào `Ghi chú`. Tác giả là UBND cấp giấy.
+
+### [ ] GP-043 | Một tập ghi lẫn đuôi năm `/13` và `/2013`, hoặc số thiếu chữ số đầu
+- **Nguồn phát hiện:** `Hố Nai 3/input-new` — `168-760.pdf` trang 12, 20, 29; `168-763.pdf` trang 26; `168-761.pdf` trang 27–30.
+- **Tình huống thực tế:** Cùng một dãy số nhưng có tờ ghi `62/2013`, có tờ ghi `63/13`; bốn tờ liền nhau ghi `28/2013`–`31/2013` giữa `127/2013` và `132/2013`.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Công cụ tách dãy theo đuôi năm nên tô đỏ nhầm là nhảy số; người làm có thể tự thêm số `1` đầu thành `128/2013`.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 2):**
+  > Ghi đúng số trên giấy, không tự thêm chữ số đầu; nghi thiếu thì ghi chú `có thể thiếu số 1 đầu (128)`. Khi kiểm tra thứ tự, coi `/13` và `/2013` là cùng một dãy.
+
+### [ ] GP-044 | Tờ khai kết hôn trống `Kính gửi` nhưng mục `Đề nghị ... đăng ký` có ghi tên UBND
+- **Nguồn phát hiện:** `Hố Nai 3/input-new` — `168-764.pdf` trang 17, 19, 25, 51; `169-765.pdf` trang 10; `169-766.pdf` trang 20, 37.
+- **Tình huống thực tế:** `Kính gửi` bỏ trống hoặc chỉ ghi `UBND xã`, nhưng dòng `Đề nghị` ở dưới ghi rõ `UBND xã Hố Nai 3`.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Người để trống tác giả, người lấy theo `Đề nghị`, các file không thống nhất.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – tác giả văn bản):**
+  > Trống `Kính gửi` thì lấy cơ quan ở mục `Đề nghị ... đăng ký` và ghi chú `Kính gửi để trống, tác giả lấy theo mục Đề nghị`; cả hai mục đều trống hoặc không có địa danh thì để trống cột `E` + ghi chú.
+
+### [x] GP-045 | `Giấy chứng nhận kết hôn (Bản sao)` trống `Ngày, tháng, năm đăng ký` hoặc ngày đăng ký khác ngày ký bản sao *(Đã cập nhật vào `guide.md`)*
+- **Nguồn phát hiện:** `Hố Nai 3/input-new` — `171-773.pdf` trang 1, 4, 6; `171-774.pdf` trang 2, 6.
+- **Tình huống thực tế:** Bản sao có hai ngày: `Ngày, tháng, năm đăng ký` và ngày ký `Sao từ Sổ đăng ký kết hôn`. Có tờ trống ngày đăng ký, có tờ trống ngày sao, có tờ hai ngày lệch nhau (07/09/2015 và 10/09/2015).
+- **Vấn đề / Rủi ro nếu chưa có rule:** Người lấy ngày đăng ký, người lấy ngày sao, hoặc để trống dù trên giấy vẫn có ngày.
+- **Đã cập nhật vào `guide.md` (Phần 1 – Mục 2):**
+  > Ưu tiên `Ngày, tháng, năm đăng ký`; nếu trống thì lấy ngày ký bản sao và ghi chú `Ngày đăng ký để trống, lấy ngày ký bản sao`; nếu hai ngày khác nhau thì lấy ngày đăng ký và ghi chú ngày ký bản sao.
+
+### [x] GP-046 | Tập `Trích lục khai tử` lẫn đuôi `/TLKT`, `/TLKT-BS`, `/2022/TLKT` làm báo nhảy số oan *(Đã cập nhật vào `guide.md`)*
+- **Nguồn phát hiện:** `Hố Nai 3/input-new` — `195-905.pdf` trang 4-6, 10-19, 30-32.
+- **Tình huống thực tế:** Số chạy liên tục 01-36 nhưng bản sao ghi `05/TLKT-BS`, bản chính ghi `06/TLKT`, vài tờ ghi `31/2022/TLKT`.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Công cụ tách dãy theo đuôi nên tô đỏ nhầm 9 ô `Số, ký hiệu` (VD `4 -> 6`) dù không thiếu số nào (cùng loại lỗi với GP-027, GP-037, GP-043).
+- **Đã cập nhật vào `guide.md` (Phần 1 – Mục 1):**
+  > Trong tập trích lục khai tử, các đuôi `/TLKT`, `/TLKT-BS`, `/<năm>/TLKT` thuộc cùng một dãy số; giữ nguyên ký hiệu như trên giấy và chỉ báo nhảy số khi phần số thực sự bị ngắt.
+
+### [ ] GP-047 | Một cụm văn bản bị scan chen sai chỗ làm đỏ hàng loạt ô `Tờ số`
+- **Nguồn phát hiện:** `Hố Nai 3/input-new` — `196-910.pdf` trang 22-24.
+- **Tình huống thực tế:** Ba văn bản số 35, 33, 34 (tờ 182-197) nằm chen giữa số 22 (tờ 107) và số 23 (tờ 111); các trang sau vẫn chạy đúng thứ tự.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Công cụ so với tờ lớn nhất đã gặp nên tô đỏ cả 10 dòng phía sau dù tờ số ở đó liên tục; khoảng tờ ngay trước cụm chen cũng dễ bị kéo sai (`107-191`).
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – tờ số):**
+  > Khi một cụm văn bản bị scan chen sai chỗ, giữ dòng theo thứ tự trang PDF, tính khoảng tờ theo chuỗi số thật (VD `107-110`, không phải `107-191`), ghi chú vị trí trang bị chen và chỉ tô đỏ cụm chen cùng dòng ngay sau cụm.
+
+### [ ] GP-048 | Bản sao `Trích lục khai tử` dùng số cấp bản sao riêng, khác số đăng ký khai tử
+- **Nguồn phát hiện:** `Hố Nai 3/input-new` — `196-913.pdf` trang 21-38; `197-914.pdf` trang 4, 24, 38.
+- **Tình huống thực tế:** Tờ bản sao in số `36/TLKT-BS` ở đầu trang nhưng trong thân ghi `Số: 04 ngày 10 tháng 01 năm 2024` là số đăng ký khai tử.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Số bản sao nhảy cách quãng (124, 157, 162 ... 559) nên bị tô đỏ hàng loạt; người lấy số đầu trang, người lấy số đăng ký trong thân. Khác GP-046 (ở đó các đuôi chung một dãy số).
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – số, ký hiệu hộ tịch):**
+  > Lấy số in ở đầu trang bản sao (VD `36/TLKT-BS`), ghi chú `Bản sao trích lục dùng số cấp bản sao riêng, không theo số đăng ký khai tử`, và không báo nhảy số giữa các bản sao này.
+
+### [x] GP-049 | Cùng một dãy số nhưng ký hiệu gõ lẫn dấu chấm và dấu gạch (`BC.UBX` / `BC-UBX`) làm báo nhảy số sai *(Đã cập nhật vào `guide.md`)*
+- **Nguồn phát hiện:** `Hố Nai 3/input-new` — `2-15.pdf`, `2-17.pdf`, `2-18.pdf`, `2-19.pdf`.
+- **Tình huống thực tế:** Văn bản năm 2002 ghi lẫn `01/BC.UBX`, `02/BC-UBX`, `03/BC.UBX`, `66/TT.2002` nhưng số chạy chung một dãy.
+- **Vấn đề / Rủi ro nếu chưa có rule:** `build_excel_from_json.py` tách dãy theo đuôi nên tô đỏ nhầm (VD `1 -> 3`, `2 -> 16`) và bỏ sót chỗ nhảy thật (VD `2 -> 7`, `44 -> 52`). Cùng nhóm lỗi với GP-046.
+- **Đã cập nhật vào `guide.md` (Phần 1 – Mục 1):**
+  > Giữ nguyên dấu chấm/gạch như trên giấy, nhưng khi xét liên tục và trùng số thì coi `BC.UBX`, `BC-UBX`, `BC/UBX` là cùng một dãy.
+
+### [ ] GP-050 | Văn bản của cơ quan khác xen trong tập, có số trùng với dãy số của xã
+- **Nguồn phát hiện:** `Hố Nai 3/input-new` — `3-39.pdf` trang 9, 11, 13, 15.
+- **Tình huống thực tế:** Tập Quyết định năm 2006 của UBND xã có 4 quyết định của UBND huyện Trảng Bom số `09`-`12/QĐ-UBND`, trùng số và ký hiệu với `09`-`12/QĐ-UBND` của xã.
+- **Vấn đề / Rủi ro nếu chưa có rule:** `build_excel_from_json.py` không xét tác giả nên báo trùng số và đi lùi ở 8 dòng dù đây là hai dãy số của hai cơ quan.
+- **Đề xuất nội dung thêm vào `guide.md` (Phần 1 – Mục 1):**
+  > Chỉ xét trùng số và thứ tự số giữa các văn bản cùng tác giả. Văn bản của cơ quan khác xen trong tập giữ nguyên số, không tô đỏ, ghi chú `Văn bản của <cơ quan> xen trong tập, đánh số theo dãy riêng`.
+
+### [ ] GP-051 | File PDF bị cụt dữ liệu ảnh ở các trang cuối
+- **Nguồn phát hiện:** `Hố Nai 3/input-new` — `5-54.pdf` trang 87-101.
+- **Tình huống thực tế:** PDF vẫn đủ 101 trang nhưng 15 trang cuối chỉ còn ảnh khoảng 3 KB, hiện vùng xám; `fast_pdf_prep.py` dừng với lỗi `image file is truncated`.
+- **Vấn đề / Rủi ro nếu chưa có rule:** Dễ tưởng là trang trắng rồi bỏ qua, làm hụt mục lục mà không ai biết.
+- **Đề xuất nội dung thêm vào `guide.md`:**
+  > Trang mất dữ liệu ảnh không phải trang trắng: vẫn xuất phần đọc được, ghi khoảng trang hỏng vào `Ghi chú` dòng cuối và `BAO-CAO-RA-SOAT.md` (mức `Cao`), yêu cầu scan hoặc chép lại PDF rồi bổ sung; không tạo dòng đoán.

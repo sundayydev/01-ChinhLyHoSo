@@ -23,15 +23,16 @@ from openpyxl.styles import PatternFill
 from format_output_excel import (  # noqa: E402
     ALIGN_CENTER_WRAP,
     CELL_BORDER,
-    COL_WIDTHS,
     FONT_BOLD_15,
     FONT_DATA_15,
     HEADERS_7,
     RED_FILL,
+    apply_sheet_layout,
     check_xlsx_for_gsheet,
     clean_text,
     normalize_date_text,
     sanitize_sheet_title,
+    write_title_header,
 )
 
 VALID_DATE_RE = re.compile(r"^(\d{2}/\d{2}/\d{4}|\d{2}/\d{4}|\d{4})$")
@@ -41,6 +42,10 @@ TO_SO_SINGLE_RE = re.compile(r"^\s*(\d+)\s*$")
 TO_SO_RANGE_RE = re.compile(r"^\s*(\d+)\s*[-–—]\s*(\d+)\s*$")
 VV_START_RE = re.compile(r"(?i)^v/v\b\.?\s*")
 VV_MID_RE = re.compile(r"(?i)\bv/v\b\.?")
+KHAI_SINH_LAI_RE = re.compile(r"(?i)^(?:tờ\s+khai|về\s+việc)\s+đăng\s+ký\s+lại\s+(?:giấy\s+)?khai\s+sinh\b")
+KHAI_SINH_QUA_HAN_RE = re.compile(r"(?i)^(?:tờ\s+khai|về\s+việc)\s+đăng\s+ký\s+(?:quá\s+hạn\s+(?:giấy\s+)?khai\s+sinh|(?:giấy\s+)?khai\s+sinh\s+quá\s+hạn)\b")
+TO_KHAI_KHAI_SINH_RE = re.compile(r"(?i)^(?:tờ\s+khai\s+đăng\s+ký\s+(?:giấy\s+)?|về\s+việc\s+đăng\s+ký\s+giấy\s+)khai\s+sinh\b")
+TO_KHAI_KET_HON_RE = re.compile(r"(?i)^tờ\s+khai\s+đăng\s+ký\s+kết\s+hôn\b")
 PERSON_PARCEL_HINT_RE = re.compile(
     r"(?i)(ông\s|bà\s|hộ\s|cá nhân|thửa đất|tờ bản đồ|trợ cấp|mai táng|xử phạt|"
     r"khai sinh|khai tử|kết hôn|bồi thường|chuyển mục đích|cấp giấy|giám hộ|"
@@ -204,6 +209,24 @@ def normalize_vv(text: str | None) -> tuple[str | None, bool]:
     return updated, (updated != text)
 
 
+def normalize_to_khai_khai_sinh(text: str | None) -> tuple[str | None, bool]:
+    """Normalize birth-registration titles (3 standard formats) and 'Tờ khai đăng ký kết hôn ...'."""
+    if not text:
+        return text, False
+    if KHAI_SINH_LAI_RE.match(text):
+        updated = KHAI_SINH_LAI_RE.sub("Về việc đăng ký lại khai sinh", text, count=1)
+    elif KHAI_SINH_QUA_HAN_RE.match(text):
+        updated = KHAI_SINH_QUA_HAN_RE.sub("Về việc đăng ký quá hạn khai sinh", text, count=1)
+    elif TO_KHAI_KHAI_SINH_RE.match(text):
+        updated = TO_KHAI_KHAI_SINH_RE.sub("Về việc đăng ký khai sinh", text, count=1)
+    elif TO_KHAI_KET_HON_RE.match(text):
+        updated = TO_KHAI_KET_HON_RE.sub("Về việc đăng ký kết hôn", text, count=1)
+    else:
+        return text, False
+    updated = re.sub(r"\s+", " ", updated).strip()
+    return updated, (updated != text)
+
+
 def normalize_rows(
     raw_rows: list[dict[str, object]],
 ) -> tuple[list[dict[str, object]], list[dict[str, object]], list[dict[str, object]]]:
@@ -272,6 +295,23 @@ def normalize_rows(
                 }
             )
             cleaned["trich_yeu"] = norm_title
+
+        # Normalize birth-registration titles into the 3 standard formats
+        orig_title_tk = cleaned["trich_yeu"]
+        norm_title_tk, tk_changed = normalize_to_khai_khai_sinh(
+            orig_title_tk if isinstance(orig_title_tk, str) else None,
+        )
+        if tk_changed:
+            auto_fixes.append(
+                {
+                    "row_index": row_idx,
+                    "page": page,
+                    "field": "trich_yeu",
+                    "before": orig_title_tk,
+                    "after": norm_title_tk,
+                }
+            )
+            cleaned["trich_yeu"] = norm_title_tk
 
         # Normalize to_so dash spacing (e.g. "24 – 28" -> "24-28")
         if isinstance(cleaned["to_so"], str):
@@ -690,6 +730,52 @@ def make_flag(
     }
 
 
+def _to_so_bounds(value: object) -> tuple[int, int] | None:
+    """Parse 'A' or 'A-B' into (start, end) integers; None if not parseable."""
+    m = re.fullmatch(r"\s*(\d+)\s*(?:-\s*(\d+))?\s*", str(value or ""))
+    if not m:
+        return None
+    a = int(m.group(1))
+    b = int(m.group(2)) if m.group(2) else a
+    return a, b
+
+
+def _is_78_confusion(expected: int, actual: int) -> bool:
+    """True when two numbers differ only by a 7<->8 digit swap (same length)."""
+    es, as_ = str(expected), str(actual)
+    if len(es) != len(as_) or es == as_:
+        return False
+    diffs = [(e, a) for e, a in zip(es, as_) if e != a]
+    return len(diffs) == 1 and {diffs[0][0], diffs[0][1]} == {"7", "8"}
+
+
+def check_seven_eight_confusion(rows: list[dict[str, object]]) -> list[tuple[dict[str, object], str]]:
+    """Flag 'Tờ số' that may be a misread 7<->8 (handwritten 7 looks like 8).
+
+    Triggers when the actual start differs from the expected start (prev end + 1),
+    or repeats the previous end, only by a 7<->8 digit swap. Also triggers on
+    consecutive identical '...8' starts (8 -> 8) which are a common 7-vs-8 signature.
+    """
+    issues: list[tuple[dict[str, object], str]] = []
+    prev_end: int | None = None
+    prev_start: int | None = None
+    for row in rows:
+        bounds = _to_so_bounds(row.get("to_so"))
+        if bounds is None:
+            continue
+        start, end = bounds
+        if prev_end is not None:
+            expected = prev_end + 1
+            if _is_78_confusion(expected, start):
+                issues.append((row, f"Nghi nhầm 7/8 tờ số: kỳ vọng {expected}, đọc {start} — soi zoom đỉnh số 7 để xác nhận"))
+            elif prev_start is not None and start <= prev_end and _is_78_confusion(prev_start, start):
+                issues.append((row, f"Tờ số {start} gần giống tờ trước {prev_start} chỉ khác 7/8 — soi zoom"))
+            elif prev_start is not None and str(prev_start)[-1:] == "8" and str(start)[-1:] == "8" and start != prev_start and start - prev_start <= 2:
+                issues.append((row, f"Hai tờ số liên tiếp đều tận cùng 8 ({prev_start} → {start}) — nghi nhầm 7/8, soi zoom"))
+        prev_start, prev_end = start, end
+    return issues
+
+
 def run_audit(
     rows: list[dict[str, object]],
     formula_hits: list[dict[str, object]],
@@ -721,6 +807,8 @@ def run_audit(
     _, _, _, to_so_issues, _ = evaluate_cell_red_flags(rows, dossier_year=dominant_year)
     for row, issue_msg in to_so_issues:
         flags.append(make_flag(row, "high", "TO_SO_ANOMALY", issue_msg))
+    for row, issue_msg in check_seven_eight_confusion(rows):
+        flags.append(make_flag(row, "high", "CHECK_7_8", issue_msg))
 
     # Duplicate tracking
     doc_num_seen: dict[str, list[dict[str, object]]] = {}
@@ -917,19 +1005,8 @@ def write_compliant_excel(
     ws = wb.active
     ws.title = sanitize_sheet_title(output_xlsx.stem)
 
-    for idx in range(1, col_count + 1):
-        letter = openpyxl.utils.get_column_letter(idx)
-        ws.column_dimensions[letter].width = COL_WIDTHS[letter]
-
-    end_col_letter = openpyxl.utils.get_column_letter(col_count)
-    ws.merge_cells(f"A1:{end_col_letter}3")
-    for r in (1, 2, 3):
-        ws.row_dimensions[r].height = 18.0
-
-    year_line = f"Năm: {nam}" if nam else "Năm:"
-    ws["A1"] = f"MỤC LỤC VĂN BẢN, TÀI LIỆU\nSố, ký hiệu hồ sơ: {so_ho_so}\n{year_line}"
-    ws["A1"].font = FONT_BOLD_15
-    ws["A1"].alignment = ALIGN_CENTER_WRAP
+    apply_sheet_layout(ws, col_count)
+    write_title_header(ws, so_ho_so, nam, col_count)
 
     for c_idx, title in enumerate(headers, start=1):
         cell = ws.cell(4, c_idx, title)

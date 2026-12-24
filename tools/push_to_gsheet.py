@@ -141,6 +141,7 @@ def build_format_requests(
         )
 
     black = {"red": 0, "green": 0, "blue": 0}
+    black_style = {"rgbColor": black}
     requests.append(
         {
             "repeatCell": {
@@ -158,13 +159,14 @@ def build_format_requests(
                             "fontSize": 15,
                             "bold": True,
                             "foregroundColor": black,
+                            "foregroundColorStyle": black_style,
                         },
                         "horizontalAlignment": "CENTER",
                         "verticalAlignment": "MIDDLE",
                         "wrapStrategy": "WRAP",
                     }
                 },
-                "fields": "userEnteredFormat(textFormat,horizontalAlignment,verticalAlignment,wrapStrategy)",
+                "fields": "userEnteredFormat(textFormat,horizontalAlignment,verticalAlignment,wrapStrategy),textFormatRuns",
             }
         }
     )
@@ -189,6 +191,7 @@ def build_format_requests(
                                 "fontSize": 15,
                                 "bold": False,
                                 "foregroundColor": black,
+                                "foregroundColorStyle": black_style,
                             },
                             "horizontalAlignment": "CENTER",
                             "verticalAlignment": "MIDDLE",
@@ -197,7 +200,7 @@ def build_format_requests(
                             "backgroundColor": white,
                         }
                     },
-                    "fields": "userEnteredFormat(textFormat,horizontalAlignment,verticalAlignment,wrapStrategy,numberFormat,backgroundColor)",
+                    "fields": "userEnteredFormat(textFormat,horizontalAlignment,verticalAlignment,wrapStrategy,numberFormat,backgroundColor),textFormatRuns",
                 }
             }
         )
@@ -222,7 +225,7 @@ def build_format_requests(
                 }
             )
 
-    solid_border = {"style": "SOLID", "width": 1, "color": black}
+    solid_border = {"style": "SOLID", "width": 1, "color": black, "colorStyle": black_style}
     requests.append(
         {
             "updateBorders": {

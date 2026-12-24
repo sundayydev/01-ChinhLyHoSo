@@ -190,21 +190,28 @@ def _collect_local_stems(root: Path) -> dict[str, set[str]]:
                 comm = _norm_commune(rel.parts[1])
                 stems_by_comm[comm].add(p.stem.strip())
 
-    for lf in root.glob("*_list.txt"):
-        cur_comm = ""
-        for raw in lf.read_text(encoding="utf-8-sig").splitlines():
-            ln = raw.strip()
-            if not ln:
+    seen_names: set[str] = set()
+    for base in (root / "logs", root):
+        if not base.is_dir():
+            continue
+        for lf in base.glob("*_list.txt"):
+            if lf.name.lower() in seen_names:
                 continue
-            ms = SEC_RE.match(ln)
-            if ms:
-                cur_comm = _norm_commune(ms.group(1))
-                continue
-            if ln.lower().startswith(("cộng", "tổng")):
-                continue
-            mr = LIST_LINE_RE.match(ln)
-            if mr and cur_comm:
-                stems_by_comm[cur_comm].add(mr.group(1).strip().removesuffix(".xlsx").removesuffix(".XLSX"))
+            seen_names.add(lf.name.lower())
+            cur_comm = ""
+            for raw in lf.read_text(encoding="utf-8-sig").splitlines():
+                ln = raw.strip()
+                if not ln:
+                    continue
+                ms = SEC_RE.match(ln)
+                if ms:
+                    cur_comm = _norm_commune(ms.group(1))
+                    continue
+                if ln.lower().startswith(("cộng", "tổng")):
+                    continue
+                mr = LIST_LINE_RE.match(ln)
+                if mr and cur_comm:
+                    stems_by_comm[cur_comm].add(mr.group(1).strip().removesuffix(".xlsx").removesuffix(".XLSX"))
 
     return stems_by_comm
 

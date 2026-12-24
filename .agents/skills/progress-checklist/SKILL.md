@@ -7,7 +7,7 @@ description: Use when checking dossier processing progress, reconciling input PD
 
 ## Overview
 
-Đối chiếu tự động giữa thư mục nguồn (`input/*.pdf`), thư mục kết quả (`output/*.xlsx`), thư mục tạm (`temp/<ten_ho_so>/`) và log danh sách ngày (`*_list.txt` tại root) để phân loại chính xác hồ sơ nào **đã xong**, **cần rà cảnh báo**, **đang lỗi**, **đang làm dở**, hay **chưa làm**, kèm tổng hợp số liệu báo cáo.
+Đối chiếu tự động giữa thư mục nguồn (`input/*.pdf`), thư mục kết quả (`output/*.xlsx`), thư mục tạm (`temp/<ten_ho_so>/`) và log danh sách ngày (`*_list.txt` tại `logs/`) để phân loại chính xác hồ sơ nào **đã xong**, **cần rà cảnh báo**, **đang lỗi**, **đang làm dở**, hay **chưa làm**, kèm tổng hợp số liệu báo cáo.
 
 ## When to Use
 
@@ -16,7 +16,7 @@ description: Use when checking dossier processing progress, reconciling input PD
 - Cần xuất báo cáo thống kê (Markdown hoặc Excel 3 sheet) để gửi hoặc theo dõi khối lượng công việc đã làm.
 
 **Không dùng khi:**
-- Chỉ muốn ghi/cập nhật log `*_list.txt` sau một phiên trích xuất → làm theo [output_list_rules.md](../../../output_list_rules.md).
+- Chỉ muốn ghi/cập nhật log `*_list.txt` sau một phiên trích xuất → làm theo [docs/output_list_rules.md](../../../docs/output_list_rules.md).
 - Chỉ muốn chuẩn hóa lại định dạng `.xlsx` hàng loạt → chạy `python tools/format_output_excel.py <thư_mục_output>`.
 
 ## Quick Reference

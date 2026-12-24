@@ -201,11 +201,18 @@ def _read_list_records(root: Path) -> list[tuple[str, str, str, int, str]]:
     """Trả về danh sách (date_iso, commune, stem, vb, duration_str) sắp xếp theo ngày."""
     records: list[tuple[str, str, str, int, str]] = []
     list_files = []
-    for lf in root.glob("*_list.txt"):
-        m = LIST_FILE_DATE_RE.match(lf.name)
-        if m:
-            d_iso = f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
-            list_files.append((d_iso, lf))
+    seen_names: set[str] = set()
+    for base in (root / "logs", root):
+        if not base.is_dir():
+            continue
+        for lf in base.glob("*_list.txt"):
+            if lf.name.lower() in seen_names:
+                continue
+            m = LIST_FILE_DATE_RE.match(lf.name)
+            if m:
+                seen_names.add(lf.name.lower())
+                d_iso = f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
+                list_files.append((d_iso, lf))
     for d_iso, lf in sorted(list_files, key=lambda x: (x[0], x[1].name)):
         cur_comm = "Chung"
         for raw in lf.read_text(encoding="utf-8-sig").splitlines():
